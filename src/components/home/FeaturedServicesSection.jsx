@@ -1,100 +1,59 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import {
-  ArrowUpRight,
-  Baby,
-  Feather,
-  HeartPulse,
-  Sparkles,
-  Stethoscope,
-  Zap,
-} from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { CLINIC_INFO } from '../../data/clinicInfo'
-import { useLanguage } from '../../context/languageStore'
-import { SectionReveal, StaggerCard, StaggerGrid } from '../MotionPrimitives'
-import { CLINIC_EASE } from '../motionConfig'
-
-const SERVICE_ICON_MAP = {
-  'skin-care': Sparkles,
-  'laser-hair-removal': Zap,
-  'hair-care': Feather,
-  'womens-healthcare': HeartPulse,
-  'general-healthcare': Stethoscope,
-  'child-healthcare': Baby,
-}
+import { SERVICE_MEDIA } from '../../data/translations'
+import { useLanguage } from '../../context/LanguageContext'
 
 export function FeaturedServicesSection() {
-  const { t } = useLanguage()
+  const { copy } = useLanguage()
 
   return (
-    <section id="services" className="bg-white py-18 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionReveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <p className="text-xs font-medium tracking-[0.14em] text-pink-deep uppercase">
-              {t.services.eyebrow}
-            </p>
-            <h2 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-deep-plum sm:text-4xl">
-              {t.services.title}
-            </h2>
-            <p className="mt-3 text-base text-plum-soft">
-              {t.services.description}
-            </p>
-          </div>
-
+    <section className="border-t border-purple-200/70 bg-purple-50 py-18 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="m-0 text-[1.9rem] leading-[1.18] font-medium text-plum sm:text-[2.3rem]">
+            {copy.services.heading}
+          </h2>
           <Link
             to={CLINIC_INFO.routes.services}
-            className="group inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-border-soft bg-pale-blush/60 px-5 py-2.5 text-sm font-medium text-deep-plum transition-colors hover:border-soft-pink/60 hover:bg-pale-blush md:self-auto"
+            className="inline-flex items-center gap-1.5 rounded-full bg-pink-100 px-4.5 py-2 text-[14.5px] font-medium text-pink-accent transition-colors hover:bg-pink-200/80 hover:text-pink-accent-dark"
           >
-            <span>{t.services.viewAllCta}</span>
-            <ArrowUpRight className="h-4 w-4 text-pink-deep transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span>{copy.services.viewAll}</span>
+            <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
           </Link>
-        </SectionReveal>
+        </div>
 
-        <StaggerGrid className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {t.services.items.map((service, idx) => {
-            const Icon = SERVICE_ICON_MAP[service.id] || Sparkles
-            const isPink = idx % 2 === 0
+        <div className="mt-12 grid gap-x-8 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+          {copy.services.items.map((service) => (
+            <Link
+              key={service.id}
+              to={`${CLINIC_INFO.routes.services}#${service.id}`}
+              className="group block border-b border-purple-200/70 pb-6 no-underline transition-colors hover:border-pink-300"
+            >
+              <div className="overflow-hidden rounded-2xl bg-pink-100 shadow-[0_14px_34px_-22px_rgba(108,74,158,0.28)] ring-1 ring-white/80">
+                <img
+                  src={SERVICE_MEDIA[service.id]}
+                  alt={service.title}
+                  className="aspect-[3/2] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
 
-            return (
-              <StaggerCard key={service.id} className="h-full">
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.22, ease: CLINIC_EASE }}
-                  className="h-full"
-                >
-                  <Link
-                    to={CLINIC_INFO.routes.services}
-                    className="group flex h-full flex-col rounded-3xl border border-border-soft bg-white p-6 shadow-card transition-colors duration-200 hover:border-soft-pink/55 hover:bg-pale-blush/30 sm:p-7"
-                  >
-                    <span
-                      className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
-                        isPink
-                          ? 'bg-pale-blush text-pink-deep'
-                          : 'bg-lavender-mist text-lavender-deep'
-                      }`}
-                    >
-                      <Icon className="h-5 w-5" strokeWidth={1.65} />
-                    </span>
+              <div className="mt-5 flex items-center justify-between gap-3">
+                <h3 className="m-0 text-[20px] font-medium text-plum transition-colors group-hover:text-pink-accent">
+                  {service.title}
+                </h3>
 
-                    <h3 className="mt-5 font-serif text-xl font-medium text-deep-plum sm:text-[22px]">
-                      {service.title}
-                    </h3>
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pink-100 text-pink-accent transition-colors group-hover:bg-pink-accent group-hover:text-white">
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                </span>
+              </div>
 
-                    <p className="mt-2 flex-grow text-sm leading-relaxed text-plum-soft">
-                      {service.description}
-                    </p>
-
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-deep-plum transition-colors group-hover:text-pink-deep">
-                      <span>{t.services.exploreCta}</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </Link>
-                </motion.div>
-              </StaggerCard>
-            )
-          })}
-        </StaggerGrid>
+              <p className="mt-2 mb-0 max-w-[42ch] text-[15.5px] leading-[1.65] text-mauve">
+                {service.description}
+              </p>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   )

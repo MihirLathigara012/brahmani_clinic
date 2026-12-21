@@ -1,41 +1,44 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import { TRANSLATIONS } from '../data/translations'
-import { LanguageContext } from './languageStore'
 
-const STORAGE_KEY = 'brahmani_clinic_lang'
-const VALID_LANGS = new Set(['en', 'gu', 'hi'])
+const LanguageContext = createContext(null)
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguageState] = useState(() => {
+  const [lang, setLang] = useState(() => {
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY)
-      return saved && VALID_LANGS.has(saved) ? saved : 'en'
+      const saved = localStorage.getItem('brahmani_lang')
+      if (saved === 'en' || saved === 'gu' || saved === 'hi') {
+        return saved
+      }
     } catch {
-      return 'en'
+      // Ignore storage access restrictions
     }
+    return 'en'
   })
 
-  const setLanguage = (code) => {
-    if (!VALID_LANGS.has(code)) return
-    setLanguageState(code)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, code)
-    } catch {
-      // ignore storage restrictions
-    }
-  }
-
   useEffect(() => {
-    document.documentElement.lang = language
-  }, [language])
+    try {
+      localStorage.setItem('brahmani_lang', lang)
+    } catch {
+      // Ignore storage access restrictions
+    }
+    document.documentElement.lang = lang
+  }, [lang])
 
-  const value = {
-    language,
-    setLanguage,
-    t: TRANSLATIONS[language],
-  }
+  const copy = TRANSLATIONS[lang] || TRANSLATIONS.en
 
   return (
-    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
+    <LanguageContext.Provider value={{ lang, setLang, copy }}>
+      {children}
+    </LanguageContext.Provider>
   )
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function useLanguage() {
+  const ctx = useContext(LanguageContext)
+  if (!ctx) {
+    throw new Error('useLanguage must be used within LanguageProvider')
+  }
+  return ctx
 }

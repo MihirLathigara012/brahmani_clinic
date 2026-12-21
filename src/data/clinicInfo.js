@@ -8,8 +8,11 @@ export const CLINIC_INFO = {
   phoneDisplay: '9033212158',
   phoneFormatted: '+91 90332 12158',
   phoneHref: 'tel:+919033212158',
+  whatsappBase: 'https://wa.me/919033212158',
   whatsappHref:
     'https://wa.me/919033212158?text=Hello%20Brahmani%20Clinic%20%26%20Skin%20Care%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment.',
+  mapsHref:
+    'https://www.google.com/maps/search/?api=1&query=Gita+Complex+Singanpor+Katargam+Surat+Gujarat+India',
   hours: {
     morning: '10:00 AM – 1:00 PM',
     evening: '5:00 PM – 8:00 PM',
@@ -21,9 +24,3 @@ export const CLINIC_INFO = {
     about: '/about',
   },
 }
-
-export const LANGUAGES = [
-  { code: 'en', label: 'EN', fullLabel: 'English' },
-  { code: 'gu', label: 'ગુજરાતી', fullLabel: 'Gujarati' },
-  { code: 'hi', label: 'हिन्दी', fullLabel: 'Hindi' },
-]

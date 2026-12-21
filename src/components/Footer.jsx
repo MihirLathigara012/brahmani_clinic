@@ -1,116 +1,103 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Flower2, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { MapPin, MessageCircle, Phone } from 'lucide-react'
 import { CLINIC_INFO } from '../data/clinicInfo'
-import { useLanguage } from '../context/languageStore'
-import { LanguageSelector } from './LanguageSelector'
+import { useLanguage } from '../context/LanguageContext'
 
 export function Footer() {
-  const { t } = useLanguage()
-  const year = new Date().getFullYear()
+  const { copy } = useLanguage()
 
-  const navLinks = [
-    { to: CLINIC_INFO.routes.home, label: t.nav.home },
-    { to: CLINIC_INFO.routes.services, label: t.nav.services },
-    { to: CLINIC_INFO.routes.appointment, label: t.nav.appointment },
-    { to: CLINIC_INFO.routes.about, label: t.nav.about },
+  const quickLinks = [
+    { to: CLINIC_INFO.routes.home, label: copy.nav.home },
+    { to: CLINIC_INFO.routes.services, label: copy.nav.services },
+    { to: CLINIC_INFO.routes.appointment, label: copy.nav.appointment },
+    { to: CLINIC_INFO.routes.about, label: copy.nav.about },
   ]
 
   return (
-    <footer className="bg-deep-plum text-pale-blush">
-      <div className="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Brand */}
-          <div className="lg:col-span-4">
-            <Link
-              to={CLINIC_INFO.routes.home}
-              className="inline-flex items-center gap-3"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-soft-pink">
-                <Flower2 className="h-5 w-5" strokeWidth={1.6} />
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="font-serif text-lg font-medium text-white">
-                  {CLINIC_INFO.name}
-                </span>
-                <span className="text-xs text-lavender-mist/70">
-                  {CLINIC_INFO.doctorName} · {CLINIC_INFO.qualifications}
-                </span>
-              </span>
-            </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-lavender-mist/78">
-              {t.footer.tagline}
+    <footer className="border-t border-purple-200/80 bg-linear-to-b from-purple-100/90 to-pink-100/80 text-plum">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <p className="font-serif text-[19px] font-medium tracking-tight text-plum" style={{ fontFamily: 'var(--font-display)' }}>
+              {copy.clinicName}
+            </p>
+            <p className="mt-3 text-[15.5px] font-medium text-plum">
+              {copy.doctor.name}
+            </p>
+            <p className="text-[14.5px] text-mauve">
+              {copy.doctor.qualifications}
             </p>
           </div>
 
-          {/* Menu */}
-          <div className="lg:col-span-2 lg:col-start-6">
-            <h3 className="text-xs font-medium tracking-wider text-soft-pink uppercase">
-              {t.footer.quickLinksTitle}
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {navLinks.map((item) => (
-                <li key={item.to}>
+          <div className="space-y-3.5 text-[15px] md:col-span-5">
+            <div className="flex items-start gap-2.5 text-mauve">
+              <MapPin className="mt-1 h-4 w-4 shrink-0 text-rose" strokeWidth={1.6} aria-hidden="true" />
+              <p className="m-0">
+                <span className="font-medium text-plum">
+                  {copy.footer.addressLabel}:{' '}
+                </span>
+                {copy.footer.address}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2.5 text-mauve">
+              <Phone className="h-4 w-4 shrink-0 text-rose" strokeWidth={1.6} aria-hidden="true" />
+              <p className="m-0">
+                <span className="font-medium text-plum">
+                  {copy.footer.phoneLabel}:{' '}
+                </span>
+                <a
+                  href={CLINIC_INFO.phoneHref}
+                  className="text-mauve underline decoration-purple-300 underline-offset-4 hover:text-plum"
+                >
+                  {CLINIC_INFO.phoneDisplay}
+                </a>
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2.5 text-mauve">
+              <MessageCircle
+                className="h-4 w-4 shrink-0 text-rose"
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
+              <p className="m-0">
+                <span className="font-medium text-plum">
+                  {copy.footer.whatsappLabel}:{' '}
+                </span>
+                <a
+                  href={CLINIC_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-mauve underline decoration-purple-300 underline-offset-4 hover:text-plum"
+                >
+                  {CLINIC_INFO.phoneDisplay}
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <div className="md:col-span-3">
+            <p className="text-[14.5px] font-semibold text-plum">
+              {copy.footer.quickLinksLabel}
+            </p>
+            <ul className="mt-3 flex list-none flex-col gap-2.5 p-0">
+              {quickLinks.map((link) => (
+                <li key={link.to}>
                   <Link
-                    to={item.to}
-                    className="text-lavender-mist/82 transition-colors hover:text-white"
+                    to={link.to}
+                    className="text-[15px] text-mauve transition-colors hover:text-pink-accent"
                   >
-                    {item.label}
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-
-          {/* Contact */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-medium tracking-wider text-soft-pink uppercase">
-              {t.footer.contactTitle}
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm text-lavender-mist/82">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-light-lavender" />
-                <span>{CLINIC_INFO.location}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-light-lavender" />
-                <a href={CLINIC_INFO.phoneHref} className="transition-colors hover:text-white">
-                  {CLINIC_INFO.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={CLINIC_INFO.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-soft-pink transition-colors hover:text-white"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>{t.footer.whatsappCta}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Language */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-medium tracking-wider text-soft-pink uppercase">
-              {t.footer.languageTitle}
-            </h3>
-            <div className="mt-4">
-              <LanguageSelector variant="dark" />
-            </div>
-            <p className="mt-4 text-xs leading-relaxed text-lavender-mist/65">
-              {t.footer.hoursSummary}
-            </p>
-          </div>
         </div>
 
-        <div className="mt-12 flex flex-col justify-between gap-2 border-t border-white/12 pt-6 text-xs text-lavender-mist/65 sm:flex-row sm:items-center">
-          <p>
-            © {year} {CLINIC_INFO.name}. {t.footer.copyright}
-          </p>
-          <p>{CLINIC_INFO.locationShort}</p>
+        <div className="mt-12 border-t border-purple-200/70 pt-6 text-[13.5px] text-mauve">
+          <p className="m-0">© {new Date().getFullYear()} {copy.footer.copyright}</p>
         </div>
       </div>
     </footer>

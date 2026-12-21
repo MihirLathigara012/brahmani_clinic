@@ -1,67 +1,64 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, UserRound } from 'lucide-react'
+import { Calendar } from 'lucide-react'
+import doctorPhoto from '../../assets/clinic/doctor-portrait.jpg'
 import { CLINIC_INFO } from '../../data/clinicInfo'
-import { useLanguage } from '../../context/languageStore'
-import { SectionReveal } from '../MotionPrimitives'
+import { useLanguage } from '../../context/LanguageContext'
 
 export function DoctorSection() {
-  const { t } = useLanguage()
+  const { copy } = useLanguage()
 
   return (
-    <section id="doctor" className="bg-white py-6 sm:py-10">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionReveal className="overflow-hidden rounded-[2rem] border border-border-soft bg-gradient-to-br from-lavender-mist/75 via-pale-blush/65 to-white p-6 shadow-sleek sm:p-10 lg:p-12">
-          <div className="grid items-center gap-10 md:grid-cols-12 lg:gap-14">
-            {/* Clean Portrait Placeholder */}
-            <div className="mx-auto w-full max-w-[16rem] md:col-span-4 md:max-w-none">
-              <div className="flex aspect-[4/5] flex-col items-center justify-center rounded-3xl border border-white bg-gradient-to-b from-white/95 to-pale-blush/90 px-6 text-center shadow-card">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full border border-soft-pink/30 bg-pale-blush text-deep-plum/70">
-                  <UserRound className="h-9 w-9" strokeWidth={1.3} />
-                </div>
-                <p className="mt-5 text-sm font-medium text-deep-plum">
-                  {t.doctor.photoPlaceholderTitle}
-                </p>
-                <p className="mt-1 text-xs text-plum-muted">
-                  {t.doctor.photoPlaceholderSubtitle}
-                </p>
-              </div>
-            </div>
-
-            {/* Profile Info */}
-            <div className="md:col-span-8">
-              <p className="text-xs font-medium tracking-[0.14em] text-pink-deep uppercase">
-                {t.doctor.eyebrow}
-              </p>
-
-              <h2 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-deep-plum sm:text-4xl">
-                {t.doctor.name}
-              </h2>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-border-soft bg-white px-3.5 py-1 text-xs font-medium text-deep-plum">
-                  {t.doctor.qualifications}
-                </span>
-                <span className="rounded-full bg-soft-pink/20 px-3.5 py-1 text-xs font-medium text-pink-deep">
-                  {t.doctor.experienceBadge}
-                </span>
-              </div>
-
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-plum-soft">
-                {t.doctor.bio}
-              </p>
-
-              <div className="mt-7">
-                <Link
-                  to={CLINIC_INFO.routes.appointment}
-                  className="group inline-flex items-center gap-2 rounded-full bg-deep-plum px-6 py-3 text-sm font-medium text-white shadow-button transition-colors hover:bg-plum-soft"
-                >
-                  <span>{t.doctor.cta}</span>
-                  <ArrowUpRight className="h-4 w-4 text-soft-pink transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-              </div>
-            </div>
+    <section className="mx-auto max-w-6xl px-5 pb-18 sm:px-8 sm:pb-24">
+      <div className="grid items-center gap-10 rounded-[32px] bg-linear-to-br from-purple-100 via-purple-50 to-pink-100 p-7 shadow-[0_24px_60px_-28px_rgba(108,74,158,0.24)] ring-1 ring-purple-200/70 sm:p-12 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-4">
+          {/* Placeholder portrait used until Dr. Jayshree P. Kakadiya's actual photograph is approved */}
+          <div className="mx-auto max-w-xs overflow-hidden rounded-t-[130px] rounded-b-2xl bg-pink-100 ring-1 ring-white/90 shadow-[0_20px_48px_-20px_rgba(156,59,104,0.26)] lg:max-w-none">
+            <img
+              src={doctorPhoto}
+              alt={copy.doctor.imageAlt}
+              className="aspect-[3/4] w-full object-cover object-top"
+            />
           </div>
-        </SectionReveal>
+        </div>
+
+        <div className="lg:col-span-8">
+          <p className="m-0 text-[14.5px] font-medium text-pink-accent">
+            {copy.doctor.heading}
+          </p>
+
+          <h2 className="mt-2 mb-0 text-[2rem] leading-[1.15] font-medium text-plum sm:text-[2.55rem]">
+            {copy.doctor.name}
+          </h2>
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-purple-200/80 py-3 text-[15.5px]">
+            <span className="font-semibold text-pink-accent">
+              {copy.doctor.qualifications}
+            </span>
+            <span className="h-3.5 w-px bg-purple-300/80" aria-hidden="true" />
+            <span className="text-plum-soft">{copy.doctor.experience}</span>
+          </div>
+
+          <p className="mt-5 max-w-[52ch] text-[17.5px] leading-[1.7] text-plum-soft">
+            {copy.doctor.bio}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <Link
+              to={CLINIC_INFO.routes.appointment}
+              className="inline-flex items-center gap-2 rounded-full bg-purple-accent px-6 py-3 text-[15px] font-medium text-white shadow-[0_10px_26px_-10px_rgba(108,74,158,0.58)] transition-colors hover:bg-purple-accent-dark"
+            >
+              <Calendar className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+              <span>{copy.doctor.bookWithDoctor}</span>
+            </Link>
+
+            <Link
+              to={CLINIC_INFO.routes.about}
+              className="text-[15px] font-medium text-pink-accent underline decoration-pink-300 underline-offset-4 transition-colors hover:text-pink-accent-dark"
+            >
+              {copy.doctor.aboutLink}
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   )

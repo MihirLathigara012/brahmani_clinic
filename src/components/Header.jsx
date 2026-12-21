@@ -1,78 +1,78 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Flower2, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { CLINIC_INFO } from '../data/clinicInfo'
-import { useLanguage } from '../context/languageStore'
-import { LanguageSelector } from './LanguageSelector'
-import { CLINIC_EASE } from './motionConfig'
+import { LANGUAGES } from '../data/translations'
+import { useLanguage } from '../context/LanguageContext'
+
+function ClinicMark() {
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 36 36"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <rect width="36" height="36" rx="9" fill="#6E4BA3" />
+      <path
+        d="M18 8C14.8 11.8 13.5 15.2 13.5 18.2C13.5 21.1 15.5 23.5 18 24.5C20.5 23.5 22.5 21.1 22.5 18.2C22.5 15.2 21.2 11.8 18 8Z"
+        fill="#FDF2F7"
+      />
+      <path
+        d="M11 14.5C9.5 17.5 10.2 21.6 14.5 23.8C13.1 21.4 12.6 18.2 11 14.5Z"
+        fill="#F5D0E2"
+      />
+      <path
+        d="M25 14.5C26.5 17.5 25.8 21.6 21.5 23.8C22.9 21.4 23.4 18.2 25 14.5Z"
+        fill="#F5D0E2"
+      />
+      <circle cx="18" cy="27.2" r="1.4" fill="#E7A7C6" />
+    </svg>
+  )
+}
 
 export function Header() {
-  const { t } = useLanguage()
-  const location = useLocation()
-  const [openMenuPath, setOpenMenuPath] = useState(null)
-  const [scrolled, setScrolled] = useState(false)
-  const mobileOpen = openMenuPath === location.pathname
+  const { lang, setLang, copy } = useLanguage()
+  const [mobileOpen, setMobileOpen] = useState(false)
 
-  const navLinks = [
-    { to: CLINIC_INFO.routes.home, label: t.nav.home, end: true },
-    { to: CLINIC_INFO.routes.services, label: t.nav.services },
-    { to: CLINIC_INFO.routes.appointment, label: t.nav.appointment },
-    { to: CLINIC_INFO.routes.about, label: t.nav.about },
+  const navItems = [
+    { to: CLINIC_INFO.routes.home, label: copy.nav.home, end: true },
+    { to: CLINIC_INFO.routes.services, label: copy.nav.services },
+    { to: CLINIC_INFO.routes.appointment, label: copy.nav.appointment },
+    { to: CLINIC_INFO.routes.about, label: copy.nav.about },
   ]
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
-    <header
-      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
-        scrolled
-          ? 'border-border-soft bg-white/88 shadow-card backdrop-blur-xl'
-          : 'border-transparent bg-pale-blush/70 backdrop-blur-md'
-      }`}
-    >
-      <div className="mx-auto flex h-19 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Logo Placeholder & Serif Brand Title */}
+    <header className="sticky top-0 z-40 border-b border-purple-200/70 bg-pink-50/85 backdrop-blur-md">
+      <div className="mx-auto flex min-h-[76px] max-w-6xl items-center justify-between gap-4 px-5 py-2 sm:px-8">
         <Link
           to={CLINIC_INFO.routes.home}
-          className="group flex min-w-0 shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-soft-pink"
+          onClick={() => setMobileOpen(false)}
+          className="flex shrink-0 items-center gap-3 text-plum no-underline"
         >
-          <span
-            aria-label={t.brand.logoPlaceholderAria}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-soft-pink/35 bg-gradient-to-br from-pale-blush via-white to-lavender-mist text-pink-deep shadow-2xs transition-transform duration-300 group-hover:scale-105"
-          >
-            <Flower2 className="h-5 w-5" strokeWidth={1.65} />
-          </span>
-          <span className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate font-serif text-lg font-medium tracking-tight text-deep-plum sm:text-[19px]">
-              {t.brand.name}
-            </span>
-            <span className="truncate text-[11px] text-plum-muted">
-              {t.brand.subtitle}
-            </span>
+          <ClinicMark />
+          <span className="whitespace-nowrap text-[15.5px] font-semibold tracking-tight sm:text-[16.5px]">
+            {copy.clinicName}
           </span>
         </Link>
 
-        {/* Desktop Nav */}
         <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-1 xl:flex"
+          aria-label="Primary"
+          className="hidden items-center gap-1 lg:flex xl:gap-2"
         >
-          {navLinks.map((item) => (
+          {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `relative whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-200 ${
+                `relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors xl:px-4 xl:text-[14.5px] ${
                   isActive
-                    ? 'text-deep-plum'
-                    : 'text-plum-soft hover:text-deep-plum'
+                    ? 'text-pink-accent'
+                    : 'text-mauve hover:bg-purple-100/60 hover:text-plum'
                 }`
               }
             >
@@ -80,106 +80,130 @@ export function Header() {
                 <>
                   {isActive && (
                     <motion.span
-                      layoutId="sleek-nav-pill"
-                      transition={{ duration: 0.3, ease: CLINIC_EASE }}
-                      className="absolute inset-0 -z-10 rounded-full border border-border-soft bg-white shadow-2xs"
+                      layoutId="nav-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-purple-100"
                     />
                   )}
-                  <span>{item.label}</span>
+                  <span className="relative z-10">{item.label}</span>
                 </>
               )}
             </NavLink>
           ))}
         </nav>
 
-        {/* Desktop Right Actions */}
-        <div className="hidden items-center gap-3 xl:flex">
-          <LanguageSelector />
-          <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.98 }}>
-            <Link
-              to={CLINIC_INFO.routes.appointment}
-              className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-deep-plum px-5 py-2.5 text-[13px] font-medium text-white shadow-button transition-colors duration-200 hover:bg-plum-soft"
-            >
-              <span>{t.nav.bookCta}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-soft-pink transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </motion.div>
-        </div>
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex xl:gap-3">
+          <div
+            role="group"
+            aria-label="Language"
+            className="inline-flex items-center rounded-full border border-purple-200/80 bg-purple-100/90 p-0.5"
+          >
+            {LANGUAGES.map((item) => {
+              const active = lang === item.code
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => setLang(item.code)}
+                  aria-pressed={active}
+                  className={`relative cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1 text-[12.5px] font-medium transition-colors xl:px-3 xl:text-[13px] ${
+                    active ? 'text-plum' : 'text-mauve hover:text-plum'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="lang-pill"
+                      transition={{ type: 'spring', stiffness: 440, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-white shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                </button>
+              )
+            })}
+          </div>
 
-        {/* Tablet & Mobile Actions */}
-        <div className="flex items-center gap-2 xl:hidden">
           <Link
             to={CLINIC_INFO.routes.appointment}
-            className="hidden items-center gap-1.5 rounded-full bg-deep-plum px-4 py-2 text-xs font-medium text-white shadow-2xs sm:inline-flex"
+            className="inline-flex items-center whitespace-nowrap rounded-full bg-pink-accent px-4.5 py-2 text-[13.5px] font-medium text-white shadow-[0_8px_20px_-8px_rgba(156,59,104,0.5)] transition-colors hover:bg-pink-accent-dark xl:px-5 xl:text-[14px]"
           >
-            <span>{t.nav.bookCta}</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-soft-pink" />
+            {copy.nav.bookCta}
           </Link>
-          <button
-            type="button"
-            onClick={() =>
-              setOpenMenuPath((prev) =>
-                prev === location.pathname ? null : location.pathname,
-              )
-            }
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border-soft bg-white/90 text-deep-plum transition-colors hover:bg-pale-blush"
-          >
-            {mobileOpen ? (
-              <X className="h-4.5 w-4.5" strokeWidth={1.7} />
-            ) : (
-              <Menu className="h-4.5 w-4.5" strokeWidth={1.7} />
-            )}
-          </button>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? copy.nav.menuClose : copy.nav.menuOpen}
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-purple-200 bg-purple-100 text-plum lg:hidden"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
-      {/* Mobile Dropdown */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: CLINIC_EASE }}
-            className="overflow-hidden border-t border-border-soft bg-white/98 backdrop-blur-xl xl:hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="overflow-hidden border-t border-purple-200 bg-pink-50 lg:hidden"
           >
-            <div className="mx-auto max-w-6xl space-y-4 px-4 py-5 sm:px-6">
-              <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-                {navLinks.map((item) => (
+            <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 sm:px-8">
+              <nav aria-label="Mobile" className="flex flex-col gap-1">
+                {navItems.map((item) => (
                   <NavLink
                     key={item.to}
                     to={item.to}
                     end={item.end}
+                    onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
+                      `rounded-lg px-3 py-2.5 text-[15.5px] font-medium ${
                         isActive
-                          ? 'bg-pale-blush text-deep-plum'
-                          : 'text-plum-soft hover:bg-lavender-mist/60 hover:text-deep-plum'
+                          ? 'bg-purple-100 text-pink-accent'
+                          : 'text-mauve hover:bg-pink-100 hover:text-plum'
                       }`
                     }
                   >
-                    {({ isActive }) => (
-                      <>
-                        <span>{item.label}</span>
-                        {isActive && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-soft-pink" />
-                        )}
-                      </>
-                    )}
+                    {item.label}
                   </NavLink>
                 ))}
               </nav>
 
-              <div className="flex flex-col gap-3 border-t border-border-soft pt-4 sm:flex-row sm:items-center sm:justify-between">
-                <LanguageSelector />
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-purple-200 pt-4">
+                <div
+                  role="group"
+                  aria-label="Language"
+                  className="inline-flex items-center rounded-full border border-purple-200/80 bg-purple-100 p-0.5"
+                >
+                  {LANGUAGES.map((item) => {
+                    const active = lang === item.code
+                    return (
+                      <button
+                        key={item.code}
+                        type="button"
+                        onClick={() => setLang(item.code)}
+                        aria-pressed={active}
+                        className={`cursor-pointer rounded-full px-3 py-1.5 text-[13px] font-medium ${
+                          active
+                            ? 'bg-white text-plum shadow-xs'
+                            : 'text-mauve hover:text-plum'
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    )
+                  })}
+                </div>
+
                 <Link
                   to={CLINIC_INFO.routes.appointment}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-deep-plum px-5 py-3 text-sm font-medium text-white shadow-button sm:w-auto"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex items-center rounded-full bg-pink-accent px-5 py-2 text-[14px] font-medium text-white hover:bg-pink-accent-dark"
                 >
-                  <span>{t.nav.bookCta}</span>
-                  <ArrowUpRight className="h-4 w-4 text-soft-pink" />
+                  {copy.nav.bookCta}
                 </Link>
               </div>
             </div>

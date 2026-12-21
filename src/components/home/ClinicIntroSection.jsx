@@ -1,46 +1,47 @@
-import { SectionReveal } from '../MotionPrimitives'
-import { useLanguage } from '../../context/languageStore'
+import { Link } from 'react-router-dom'
+import { CLINIC_INFO } from '../../data/clinicInfo'
+import { useLanguage } from '../../context/LanguageContext'
 
 export function ClinicIntroSection() {
-  const { t } = useLanguage()
+  const { copy } = useLanguage()
 
   return (
-    <section
-      id="introduction"
-      className="border-t border-border-soft/70 bg-white py-18 sm:py-22"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
-          <SectionReveal className="lg:col-span-5">
-            <p className="text-xs font-medium tracking-[0.14em] text-pink-deep uppercase">
-              {t.intro.eyebrow}
-            </p>
-            <h2 className="mt-3 font-serif text-3xl leading-tight font-medium tracking-tight text-deep-plum sm:text-4xl">
-              {t.intro.title}
-            </h2>
-          </SectionReveal>
+    <section className="bg-pink-50 py-18 sm:py-24">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-5">
+          <h2 className="m-0 text-[1.9rem] leading-[1.18] font-medium text-plum sm:text-[2.3rem]">
+            {copy.intro.heading}
+          </h2>
+        </div>
 
-          <SectionReveal delay={0.08} className="lg:col-span-7">
-            <p className="text-base leading-relaxed text-deep-plum/90 sm:text-lg">
-              {t.intro.paragraph1}
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-plum-soft">
-              {t.intro.paragraph2}
-            </p>
+        <div className="border-l-2 border-pink-300/80 pl-6 sm:pl-8 lg:col-span-7">
+          <p className="m-0 max-w-[58ch] text-[17.5px] leading-[1.72] text-plum">
+            {copy.intro.p1}
+          </p>
+          <p className="mt-4 mb-0 max-w-[58ch] text-[16.5px] leading-[1.72] text-mauve">
+            {copy.intro.p2}
+          </p>
 
-            <dl className="mt-8 grid gap-6 border-t border-border-soft pt-6 sm:grid-cols-3">
-              {t.intro.highlights.map((item) => (
-                <div key={item.label}>
-                  <dt className="text-[11px] font-medium tracking-[0.1em] text-plum-muted uppercase">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-1.5 text-sm font-semibold text-deep-plum">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </SectionReveal>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              to={`${CLINIC_INFO.routes.services}#skin`}
+              className="rounded-full bg-pink-100 px-4 py-1.5 text-[13.5px] font-medium text-pink-accent transition-colors hover:bg-pink-200/80"
+            >
+              {copy.intro.pillSkin}
+            </Link>
+            <Link
+              to={`${CLINIC_INFO.routes.services}#womens`}
+              className="rounded-full bg-purple-100 px-4 py-1.5 text-[13.5px] font-medium text-purple-accent transition-colors hover:bg-purple-200/80"
+            >
+              {copy.intro.pillWomen}
+            </Link>
+            <Link
+              to={`${CLINIC_INFO.routes.services}#general`}
+              className="rounded-full bg-pink-100 px-4 py-1.5 text-[13.5px] font-medium text-pink-accent transition-colors hover:bg-pink-200/80"
+            >
+              {copy.intro.pillGeneral}
+            </Link>
+          </div>
         </div>
       </div>
     </section>

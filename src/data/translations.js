@@ -1,495 +1,555 @@
+import skinImg from '../assets/clinic/service-skin.jpg'
+import laserImg from '../assets/clinic/service-laser.jpg'
+import hairImg from '../assets/clinic/service-hair.jpg'
+import womensImg from '../assets/clinic/service-womens.jpg'
+import generalImg from '../assets/clinic/service-general.jpg'
+import childImg from '../assets/clinic/service-child.jpg'
+
+export const LANGUAGES = [
+  { code: 'en', label: 'English', shortLabel: 'EN' },
+  { code: 'gu', label: 'ગુજરાતી', shortLabel: 'ગુ' },
+  { code: 'hi', label: 'हिन्दी', shortLabel: 'हि' },
+]
+
+export const SERVICE_MEDIA = {
+  skin: skinImg,
+  laser: laserImg,
+  hair: hairImg,
+  womens: womensImg,
+  general: generalImg,
+  child: childImg,
+}
+
 export const TRANSLATIONS = {
   en: {
-    brand: {
-      name: 'Brahmani Clinic',
-      subtitle: 'Skin Care & General Health',
-      logoPlaceholderAria: 'Clinic logo placeholder',
-    },
+    clinicName: 'Brahmani Clinic & Skin Care',
     nav: {
       home: 'Home',
       services: 'Services',
       appointment: 'Appointment',
       about: 'About & Contact',
       bookCta: 'Book Appointment',
-      openMenu: 'Open menu',
-      closeMenu: 'Close menu',
-      languageLabel: 'Select language',
+      menuOpen: 'Open navigation menu',
+      menuClose: 'Close navigation menu',
     },
     hero: {
-      eyebrow: 'Katargam, Surat',
-      title: 'Gentle, trusted care for skin, hair & family health.',
-      description:
-        'Calm, personal consultations for skin care, hair care, women’s health, and everyday family needs — all under one welcoming roof.',
+      locationTag: 'Katargam, Surat',
+      headline: 'Your Health, Skin & Beauty Deserve the Best Care.',
+      subtitle:
+        'Welcome to Brahmani Clinic & Skin Care, where compassionate healthcare meets personalized skin and hair care solutions.',
       primaryCta: 'Book Appointment',
-      secondaryCta: 'WhatsApp Us',
-      trustValue: '10 Years',
-      trustLabel: 'Clinical Experience',
-      illustrationNote: 'Illustrative visual · Clinic photos coming soon',
-      cardTitle: 'Care you can feel comfortable with',
-      cardSubtitle: 'English · ગુજરાતી · हिन्दी',
-      morningBadge: 'Morning',
-      eveningBadge: 'Evening',
+      whatsappCta: 'WhatsApp Us',
+      imageAlt: 'Calm reception area at Brahmani Clinic & Skin Care',
+      highlightExp: '10 Years Clinical Experience',
+      highlightHours: 'Morning & Evening Clinic Hours',
     },
     intro: {
-      eyebrow: 'About the Clinic',
-      title: 'Calm, caring healthcare in Katargam, Surat.',
-      paragraph1:
-        'Located at 4, Gita Complex, Singanpor, Katargam, Brahmani Clinic & Skin Care is a quiet, friendly space where every patient is listened to with patience.',
-      paragraph2:
-        'We give clear, honest guidance for your skin, hair, and everyday health — so you always feel comfortable and confident about your care.',
-      highlights: [
-        { label: 'Location', value: 'Singanpor, Katargam, Surat' },
-        { label: 'Languages', value: 'English, Gujarati & Hindi' },
-        { label: 'Focus', value: 'Skin, Hair, Women & Family' },
-      ],
+      heading: 'Welcome to Brahmani Clinic & Skin Care',
+      p1: "Your trusted destination for skin care, hair care, women's healthcare and general healthcare in Katargam, Surat.",
+      p2: 'We believe in providing patient-focused care with trust, compassion and dedication to your health and well-being.',
+      pillSkin: 'Skin & Hair Care',
+      pillWomen: "Women's & Child Care",
+      pillGeneral: 'General Healthcare',
     },
     doctor: {
-      eyebrow: 'Meet the Doctor',
+      heading: 'Meet Our Doctor',
       name: 'Dr. Jayshree P. Kakadiya',
       qualifications: 'B.H.M.S., C.G.O.',
-      experienceBadge: '10 Years Experience',
-      bio: 'With 10 years of clinical experience, Dr. Jayshree P. Kakadiya listens carefully to every concern and guides patients with calm, thoughtful care across skin, hair, women’s health, and general family needs.',
-      details: [
-        { label: 'Qualifications', value: 'B.H.M.S., C.G.O.' },
-        { label: 'Experience', value: '10 Years Clinical Practice' },
-        { label: 'Location', value: 'Katargam, Surat' },
-      ],
-      photoPlaceholderTitle: 'Doctor Photo',
-      photoPlaceholderSubtitle: 'Official portrait will be added soon',
-      cta: 'Book a Visit',
+      experience: '10 Years of Clinical Experience',
+      bio: 'Dedicated to providing compassionate and patient-focused healthcare.',
+      imageAlt: 'Dr. Jayshree P. Kakadiya, B.H.M.S., C.G.O.',
+      bookWithDoctor: 'Book an appointment',
+      aboutLink: 'Clinic & contact details',
     },
     services: {
-      eyebrow: 'Our Services',
-      title: 'Care for you and your family',
-      description:
-        'Explore the six areas of care available at our clinic. Full details will be shared on the Services page.',
-      exploreCta: 'Explore',
-      viewAllCta: 'View All Services',
+      heading: 'Our Featured Services',
+      viewAll: 'Explore all services',
       items: [
         {
-          id: 'skin-care',
+          id: 'skin',
           title: 'Skin Care',
-          description:
-            'Personal advice and care for everyday skin concerns and healthy skin routines.',
+          description: 'Acne, eczema, skin conditions and chemical peeling.',
+          details:
+            'Focused diagnosis and gentle, skin-type appropriate treatment plans for persistent acne, eczema, pigmentation, and medically supervised chemical peels.',
         },
         {
-          id: 'laser-hair-removal',
+          id: 'laser',
           title: 'Laser Hair Removal',
-          description:
-            'Ask about hair reduction options, suitability, and simple pre- and post-care.',
+          description: 'Underarm, upper lip and facial laser hair removal.',
+          details:
+            'Safe, targeted hair reduction sessions tailored for underarms, upper lip, and delicate facial areas with calm pre- and post-care guidance.',
         },
         {
-          id: 'hair-care',
+          id: 'hair',
           title: 'Hair Care',
-          description:
-            'Thoughtful guidance for scalp health and common hair concerns.',
+          description: 'Hair fall and dandruff treatment.',
+          details:
+            'Root-cause evaluation of hair thinning, seasonal or stress-related shedding, and scalp dandruff with practical maintenance routines.',
         },
         {
-          id: 'womens-healthcare',
-          title: 'Women’s Healthcare',
+          id: 'womens',
+          title: "Women's Healthcare",
           description:
-            'Private, respectful consultations for women’s health at every stage of life.',
+            "Women's health, menstrual concerns and pregnancy checkups.",
+          details:
+            'Confidential, attentive care covering cycle irregularities, hormonal balance, routine antenatal checkups, and everyday women’s wellness.',
         },
         {
-          id: 'general-healthcare',
+          id: 'general',
           title: 'General Healthcare',
           description:
-            'Clear, caring consultations for everyday health needs of the whole family.',
+            'Fever, abdominal pain, joint pain and general health concerns.',
+          details:
+            'Primary family consultations for seasonal fever, digestive discomfort, joint aches, and day-to-day acute or recurring health complaints.',
         },
         {
-          id: 'child-healthcare',
+          id: 'child',
           title: 'Child Healthcare',
           description:
-            'Gentle, reassuring care for your child’s everyday health and wellbeing.',
+            'Pediatric care, childhood illnesses and vaccinations.',
+          details:
+            'Gentle pediatric visits for common childhood fevers, infections, nutritional guidance, and routine immunization check-ins.',
         },
       ],
     },
     values: {
-      eyebrow: 'Our Values',
-      title: 'Simple values behind every visit',
-      description:
-        'Four things that guide how we care for every patient.',
+      heading: 'Why Choose Brahmani Clinic?',
       items: [
         {
           id: 'trust',
           title: 'Trust',
-          description: 'Honest advice, clear answers, and full respect for your privacy.',
+          description: 'Building confidence through patient-focused care.',
         },
         {
           id: 'service',
           title: 'Service',
-          description: 'Focused attention and dependable care for every patient.',
+          description: 'Committed to serving patients with dedication.',
         },
         {
           id: 'compassion',
           title: 'Compassion',
-          description: 'Listening calmly with warmth, patience, and kindness.',
+          description: 'Understanding and caring for every patient.',
         },
         {
           id: 'health',
           title: 'Health',
-          description: 'Helping individuals and families stay well every day.',
+          description: 'Making health and well-being a priority.',
         },
       ],
     },
     hours: {
-      eyebrow: 'Clinic Timings',
-      title: 'Ready to book your visit?',
-      description:
-        'Visit during our morning or evening hours. Call or message us on WhatsApp to confirm before coming.',
+      heading: 'Clinic Opening Hours',
       morningLabel: 'Morning',
+      morningTime: '10:00 AM – 1:00 PM',
       eveningLabel: 'Evening',
-      daysNote: 'Open days are not confirmed yet — please call or WhatsApp before visiting.',
-      bookCta: 'Book Appointment',
-      whatsappCta: 'WhatsApp Us',
-      phoneLabel: 'Call or WhatsApp',
+      eveningTime: '5:00 PM – 8:00 PM',
+      note: 'Operating days are yet to be confirmed.',
+      callClinic: 'Call 9033212158',
+    },
+    cta: {
+      heading: 'Your Health Matters to Us.',
+      description:
+        'Take the first step towards better health and care. Contact Brahmani Clinic & Skin Care to enquire about an appointment.',
+      primaryButton: 'Book Your Appointment Today',
+      whatsappNote:
+        'Connect with our clinic through WhatsApp for appointment enquiries.',
+      whatsappButton: 'WhatsApp Us',
+      visitTitle: 'Clinic Location',
+      contactTitle: 'Phone & WhatsApp',
     },
     footer: {
-      tagline:
-        'Friendly, caring clinic for skin, hair, women’s health, and family care in Katargam, Surat.',
-      quickLinksTitle: 'Menu',
-      contactTitle: 'Contact',
-      languageTitle: 'Language',
-      whatsappCta: 'Message on WhatsApp',
-      hoursSummary: 'Morning: 10:00 AM – 1:00 PM · Evening: 5:00 PM – 8:00 PM',
-      copyright: 'All rights reserved.',
+      addressLabel: 'Address',
+      address: '4, Gita Complex, Singanpor, Katargam, Surat, Gujarat, India.',
+      phoneLabel: 'Phone',
+      whatsappLabel: 'WhatsApp',
+      quickLinksLabel: 'Quick Links',
+      copyright: 'Brahmani Clinic & Skin Care. All rights reserved.',
     },
-    placeholders: {
-      noticeEyebrow: 'Coming Soon',
-      servicesTitle: 'Services Page',
-      appointmentTitle: 'Appointment Page',
-      aboutTitle: 'About & Contact Page',
-      message:
-        'This page is planned for the next step after you review and approve the Home page.',
-      backHome: 'Back to Home',
+    servicesPage: {
+      title: 'Services at Brahmani Clinic & Skin Care',
+      subtitle:
+        'Calm, patient-centered medical, skin, hair, and family healthcare under Dr. Jayshree P. Kakadiya in Katargam, Surat.',
+      enquireButton: 'Enquire about this service',
+    },
+    appointmentPage: {
+      title: 'Book an Appointment',
+      subtitle:
+        'Send your preferred visit window on WhatsApp or call the clinic desk directly.',
+      nameLabel: 'Patient name',
+      namePlaceholder: 'Enter full name',
+      phoneLabel: 'Phone number',
+      phonePlaceholder: '10-digit mobile number',
+      serviceLabel: 'Concern or service',
+      slotLabel: 'Preferred clinic session',
+      morningOption: 'Morning (10:00 AM – 1:00 PM)',
+      eveningOption: 'Evening (5:00 PM – 8:00 PM)',
+      notesLabel: 'Brief note (optional)',
+      notesPlaceholder: 'Any symptoms or question you want to share',
+      submitButton: 'Send WhatsApp Enquiry',
+      sentConfirmation:
+        'Your WhatsApp message is ready. If WhatsApp did not open automatically, use the direct link below or call 9033212158.',
+      directCallLabel: 'Prefer calling directly?',
+      directCallAction: 'Call 9033212158',
+      validationError: 'Please enter your name and a valid phone number.',
+    },
+    aboutPage: {
+      title: 'About & Contact',
+      subtitle:
+        'Personal, unhurried care in Singanpor, Katargam — serving Surat families with trust and compassion.',
+      visitHeading: 'Visit the Clinic',
+      directionsLink: 'Open in Google Maps',
     },
   },
   gu: {
-    brand: {
-      name: 'બ્રહ્માણી ક્લિનિક',
-      subtitle: 'સ્કિન કેર અને સામાન્ય સારવાર',
-      logoPlaceholderAria: 'ક્લિનિક લોગો સ્થાન',
-    },
+    clinicName: 'બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર',
     nav: {
       home: 'હોમ',
       services: 'સેવાઓ',
       appointment: 'એપોઇન્ટમેન્ટ',
-      about: 'અમારા વિશે',
+      about: 'અમારા વિશે અને સંપર્ક',
       bookCta: 'એપોઇન્ટમેન્ટ બુક કરો',
-      openMenu: 'મેનૂ ખોલો',
-      closeMenu: 'મેનૂ બંધ કરો',
-      languageLabel: 'ભાષા પસંદ કરો',
+      menuOpen: 'મેનુ ખોલો',
+      menuClose: 'મેનુ બંધ કરો',
     },
     hero: {
-      eyebrow: 'કતારગામ, સુરત',
-      title: 'ત્વચા, વાળ અને પરિવારના સ્વાસ્થ્ય માટે વિશ્વાસુ સંભાળ.',
-      description:
-        'ત્વચા, વાળ, મહિલા આરોગ્ય અને રોજિંદા કૌટુંબિક સ્વાસ્થ્ય માટે શાંત અને સરળ સલાહ — એક જ વિશ્વાસપાત્ર જગ્યાએ.',
+      locationTag: 'કતારગામ, સુરત',
+      headline: 'તમારું સ્વાસ્થ્ય, ત્વચા અને સૌંદર્ય શ્રેષ્ઠ સંભાળને પાત્ર છે.',
+      subtitle:
+        'બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેરમાં આપનું સ્વાગત છે, જ્યાં કરુણાપૂર્ણ આરોગ્યસેવા અને વ્યક્તિગત ત્વચા તથા વાળની સંભાળ એક સાથે મળે છે.',
       primaryCta: 'એપોઇન્ટમેન્ટ બુક કરો',
-      secondaryCta: 'WhatsApp કરો',
-      trustValue: '10 વર્ષનો',
-      trustLabel: 'ક્લિનિકલ અનુભવ',
-      illustrationNote: 'પ્રતીકાત્મક ચિત્ર · ક્લિનિકના ફોટા ટૂંક સમયમાં',
-      cardTitle: 'દરેક મુલાકાતે શાંતિ અને વિશ્વાસ',
-      cardSubtitle: 'English · ગુજરાતી · हिन्दी',
-      morningBadge: 'સવાર',
-      eveningBadge: 'સાંજ',
+      whatsappCta: 'WhatsApp કરો',
+      imageAlt: 'બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેરનું શાંત રિસેપ્શન',
+      highlightExp: '૧૦ વર્ષનો ક્લિનિકલ અનુભવ',
+      highlightHours: 'સવાર અને સાંજ ક્લિનિક સમય',
     },
     intro: {
-      eyebrow: 'ક્લિનિક વિશે',
-      title: 'કતારગામ, સુરતમાં શાંત અને સરળ આરોગ્ય સેવા.',
-      paragraph1:
-        '4, ગીતા કોમ્પ્લેક્સ, સિંગણપોર, કતારગામ ખાતે આવેલું બ્રહ્માણી ક્લિનિક એન્ડ સ્કિન કેર એક શાંત અને મૈત્રીપૂર્ણ જગ્યા છે, જ્યાં દરેક દર્દીની વાત ધ્યાનથી સાંભળવામાં આવે છે.',
-      paragraph2:
-        'અમે ત્વચા, વાળ અને રોજિંદા સ્વાસ્થ્ય માટે સ્પષ્ટ અને સાચી સલાહ આપીએ છીએ, જેથી તમને હંમેશા નિશ્ચિંત લાગે.',
-      highlights: [
-        { label: 'સ્થળ', value: 'સિંગણપોર, કતારગામ, સુરત' },
-        { label: 'ભાષાઓ', value: 'અંગ્રેજી, ગુજરાતી અને હિન્દી' },
-        { label: 'સંભાળ', value: 'ત્વચા, વાળ, મહિલા અને પરિવાર' },
-      ],
+      heading: 'બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેરમાં આપનું સ્વાગત છે',
+      p1: 'કતારગામ, સુરતમાં ત્વચાની સંભાળ, વાળની સંભાળ, મહિલા આરોગ્યસેવા અને સામાન્ય આરોગ્યસેવા માટેનું તમારું વિશ્વસનીય સ્થળ.',
+      p2: 'અમે વિશ્વાસ, કરુણા અને સમર્પણ સાથે દર્દી-કેન્દ્રિત આરોગ્યસેવા આપવામાં માનીએ છીએ.',
+      pillSkin: 'ત્વચા અને વાળ સંભાળ',
+      pillWomen: 'મહિલા અને બાળ સંભાળ',
+      pillGeneral: 'સામાન્ય આરોગ્યસેવા',
     },
     doctor: {
-      eyebrow: 'ડૉક્ટરનો પરિચય',
-      name: 'ડૉ. જયશ્રી પી. કાકડીયા',
+      heading: 'અમારા ડોક્ટરને મળો',
+      name: 'ડૉ. જયશ્રી પી. કાકડિયા',
       qualifications: 'B.H.M.S., C.G.O.',
-      experienceBadge: '10 વર્ષનો અનુભવ',
-      bio: '10 વર્ષના અનુભવ સાથે ડૉ. જયશ્રી પી. કાકડીયા દરેક દર્દીની વાત શાંતિથી સાંભળે છે અને ત્વચા, વાળ, મહિલા આરોગ્ય તેમજ પરિવારના સામાન્ય સ્વાસ્થ્ય માટે સાચી અને સરળ સલાહ આપે છે.',
-      details: [
-        { label: 'લાયકાત', value: 'B.H.M.S., C.G.O.' },
-        { label: 'અનુભવ', value: '10 વર્ષનો અનુભવ' },
-        { label: 'સ્થળ', value: 'કતારગામ, સુરત' },
-      ],
-      photoPlaceholderTitle: 'ડૉક્ટરનો ફોટો',
-      photoPlaceholderSubtitle: 'ફોટો ટૂંક સમયમાં ઉમેરાશે',
-      cta: 'એપોઇન્ટમેન્ટ લો',
+      experience: '૧૦ વર્ષનો ક્લિનિકલ અનુભવ',
+      bio: 'કરુણાપૂર્ણ અને દર્દી-કેન્દ્રિત આરોગ્યસેવા પૂરી પાડવા માટે સમર્પિત.',
+      imageAlt: 'ડૉ. જયશ્રી પી. કાકડિયા, B.H.M.S., C.G.O.',
+      bookWithDoctor: 'એપોઇન્ટમેન્ટ બુક કરો',
+      aboutLink: 'ક્લિનિક અને સંપર્ક માહિતી',
     },
     services: {
-      eyebrow: 'અમારી સેવાઓ',
-      title: 'તમારા અને પરિવાર માટે સંભાળ',
-      description:
-        'અમારા ક્લિનિકમાં ઉપલબ્ધ છ મુખ્ય સેવાઓ જુઓ. વધુ વિગતો સેવાઓ પેજ પર મળશે.',
-      exploreCta: 'વધુ જુઓ',
-      viewAllCta: 'બધી સેવાઓ જુઓ',
+      heading: 'અમારી મુખ્ય સેવાઓ',
+      viewAll: 'બધી સેવાઓ જુઓ',
       items: [
         {
-          id: 'skin-care',
-          title: 'ત્વચા સંભાળ',
-          description:
-            'રોજિંદી ત્વચાની સમસ્યાઓ અને ત્વચાની સારી સંભાળ માટે સરળ અને સાચી સલાહ.',
+          id: 'skin',
+          title: 'સ્કિન કેર (ત્વચા સંભાળ)',
+          description: 'ખીલ, એક્ઝિમા, ત્વચાની સમસ્યાઓ અને કેમિકલ પીલિંગ.',
+          details:
+            'ખીલ, એક્ઝિમા, ડાઘ અને તબીબી દેખરેખ હેઠળ કેમિકલ પીલિંગ માટે સુરક્ષિત અને યોગ્ય સારવાર.',
         },
         {
-          id: 'laser-hair-removal',
+          id: 'laser',
           title: 'લેસર હેર રિમૂવલ',
-          description:
-            'વાળ દૂર કરવાના વિકલ્પો અને પહેલાં-પછીની સંભાળ વિશે માહિતી મેળવો.',
+          description: 'અંડરઆર્મ, અપર લિપ અને ચહેરાના વાળ માટે લેસર સારવાર.',
+          details:
+            'અંડરઆર્મ, અપર લિપ અને ચહેરાના નાજુક ભાગો માટે સુરક્ષિત અને આરામદાયક લેસર હેર રિડક્શન.',
         },
         {
-          id: 'hair-care',
-          title: 'વાળ સંભાળ',
-          description:
-            'વાળ અને માથાની ચામડીની સામાન્ય સમસ્યાઓ માટે યોગ્ય માર્ગદર્શન.',
+          id: 'hair',
+          title: 'હેર કેર (વાળની સંભાળ)',
+          description: 'વાળ ખરવા અને ખોડાની સારવાર.',
+          details:
+            'વાળ ખરવા, પાતળા થવા અને ખોડાના મૂળ કારણની તપાસ સાથે અસરકારક સારવાર અને કાળજી.',
         },
         {
-          id: 'womens-healthcare',
-          title: 'મહિલા આરોગ્ય',
+          id: 'womens',
+          title: 'મહિલા આરોગ્યસેવા',
           description:
-            'દરેક ઉંમરની મહિલાઓ માટે વિશ્વાસપૂર્વક અને ગોપનીય આરોગ્ય સલાહ.',
+            'મહિલાઓનું સ્વાસ્થ્ય, માસિક સંબંધિત સમસ્યાઓ અને ગર્ભાવસ્થા તપાસ.',
+          details:
+            'માસિક અનિયમિતતા, હોર્મોનલ સંતુલન અને ગર્ભાવસ્થાની નિયમિત તપાસ માટે વિશ્વસનીય સંભાળ.',
         },
         {
-          id: 'general-healthcare',
-          title: 'સામાન્ય આરોગ્ય',
+          id: 'general',
+          title: 'સામાન્ય આરોગ્યસેવા',
           description:
-            'આખા પરિવારની રોજિંદી સ્વાસ્થ્ય જરૂરિયાતો માટે સરળ અને કાળજીપૂર્વક સલાહ.',
+            'તાવ, પેટમાં દુખાવો, સાંધાનો દુખાવો અને સામાન્ય આરોગ્ય સમસ્યાઓ.',
+          details:
+            'મોસમી તાવ, પાચન સમસ્યા, સાંધાના દુખાવા અને રોજિંદા આરોગ્ય પ્રશ્નો માટે પ્રાથમિક સારવાર.',
         },
         {
-          id: 'child-healthcare',
-          title: 'બાળ આરોગ્ય',
-          description:
-            'બાળકોના રોજિંદા સ્વાસ્થ્ય અને સંભાળ માટે સૌમ્ય અને વિશ્વાસુ માર્ગદર્શન.',
+          id: 'child',
+          title: 'બાળ આરોગ્યસેવા',
+          description: 'બાળરોગ સંભાળ, બાળપણના રોગો અને રસીકરણ.',
+          details:
+            'બાળકોમાં સામાન્ય તાવ, ચેપ, પોષણ માર્ગદર્શન અને રસીકરણ માટે પ્રેમાળ સંભાળ.',
         },
       ],
     },
     values: {
-      eyebrow: 'અમારા મૂલ્યો',
-      title: 'દરેક મુલાકાત પાછળ સરળ સિદ્ધાંતો',
-      description: 'ચાર વાતો જે અમારી સેવાને ખાસ બનાવે છે.',
+      heading: 'બ્રાહ્મણી ક્લિનિક શા માટે પસંદ કરવું?',
       items: [
         {
           id: 'trust',
           title: 'વિશ્વાસ',
-          description: 'સાચી સલાહ, સ્પષ્ટ વાત અને તમારી ગોપનીયતાનું સન્માન.',
+          description: 'દર્દી-કેન્દ્રિત સંભાળ દ્વારા આત્મવિશ્વાસનું નિર્માણ.',
         },
         {
           id: 'service',
           title: 'સેવા',
-          description: 'દરેક દર્દીને પૂરતું ધ્યાન અને વિશ્વાસપાત્ર સંભાળ.',
+          description: 'સમર્પણ સાથે દર્દીઓની સેવા કરવા માટે પ્રતિબદ્ધ.',
         },
         {
           id: 'compassion',
           title: 'કરુણા',
-          description: 'ધીરજ, સ્નેહ અને શાંતિથી દરેક વાત સાંભળવી.',
+          description: 'દરેક દર્દીની સમજણપૂર્વક અને પ્રેમથી સંભાળ.',
         },
         {
           id: 'health',
           title: 'સ્વાસ્થ્ય',
-          description: 'દરેક વ્યક્તિ અને પરિવાર હંમેશા સ્વસ્થ રહે તેવો પ્રયાસ.',
+          description: 'તંદુરસ્તી અને સુખાકારીને પ્રથમ પ્રાથમિકતા.',
         },
       ],
     },
     hours: {
-      eyebrow: 'ક્લિનિક સમય',
-      title: 'મુલાકાત માટે તૈયાર છો?',
-      description:
-        'સવાર અથવા સાંજના સમયે આવો. આવતા પહેલાં ફોન અથવા WhatsApp પર ખાતરી કરી લો.',
+      heading: 'ક્લિનિકનો સમય',
       morningLabel: 'સવાર',
+      morningTime: '10:00 AM – 1:00 PM',
       eveningLabel: 'સાંજ',
-      daysNote: 'કયા દિવસે ખુલ્લું રહેશે તેની પુષ્ટિ બાકી છે — આવતા પહેલાં ફોન અથવા WhatsApp કરો.',
-      bookCta: 'એપોઇન્ટમેન્ટ બુક કરો',
-      whatsappCta: 'WhatsApp કરો',
-      phoneLabel: 'ફોન અથવા WhatsApp',
+      eveningTime: '5:00 PM – 8:00 PM',
+      note: 'કામકાજના દિવસો ટૂંક સમયમાં નક્કી કરવામાં આવશે.',
+      callClinic: 'ફોન કરો 9033212158',
+    },
+    cta: {
+      heading: 'તમારું સ્વાસ્થ્ય અમારા માટે મહત્વપૂર્ણ છે.',
+      description:
+        'વધુ સારા સ્વાસ્થ્ય અને સંભાળ તરફ પહેલું પગલું ભરો. એપોઇન્ટમેન્ટની પૂછપરછ માટે બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેરનો સંપર્ક કરો.',
+      primaryButton: 'આજે જ એપોઇન્ટમેન્ટ બુક કરો',
+      whatsappNote: 'એપોઇન્ટમેન્ટની પૂછપરછ માટે WhatsApp દ્વારા જોડાઓ.',
+      whatsappButton: 'WhatsApp કરો',
+      visitTitle: 'ક્લિનિકનું સરનામું',
+      contactTitle: 'ફોન અને WhatsApp',
     },
     footer: {
-      tagline:
-        'કતારગામ, સુરતમાં ત્વચા, વાળ, મહિલા આરોગ્ય અને પરિવાર માટે વિશ્વાસુ ક્લિનિક.',
-      quickLinksTitle: 'મેનૂ',
-      contactTitle: 'સંપર્ક',
-      languageTitle: 'ભાષા',
-      whatsappCta: 'WhatsApp પર મેસેજ કરો',
-      hoursSummary: 'સવાર: 10:00 AM – 1:00 PM · સાંજ: 5:00 PM – 8:00 PM',
-      copyright: 'બધા હક્કો સુરક્ષિત.',
+      addressLabel: 'સરનામું',
+      address: '૪, ગીતા કોમ્પ્લેક્સ, સિંગણપોર, કતારગામ, સુરત, ગુજરાત, ભારત.',
+      phoneLabel: 'ફોન',
+      whatsappLabel: 'WhatsApp',
+      quickLinksLabel: 'ઝડપી લિંક્સ',
+      copyright: 'બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર.',
     },
-    placeholders: {
-      noticeEyebrow: 'ટૂંક સમયમાં',
-      servicesTitle: 'સેવાઓ પેજ',
-      appointmentTitle: 'એપોઇન્ટમેન્ટ પેજ',
-      aboutTitle: 'અમારા વિશે પેજ',
-      message:
-        'હોમ પેજ મંજૂર થયા પછી આ પેજ આગામી તબક્કામાં બનાવવામાં આવશે.',
-      backHome: 'હોમ પર પાછા જાઓ',
+    servicesPage: {
+      title: 'બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેરની સેવાઓ',
+      subtitle:
+        'કતારગામ, સુરતમાં ડૉ. જયશ્રી પી. કાકડિયા દ્વારા ત્વચા, વાળ, મહિલા અને પરિવારની સંપૂર્ણ આરોગ્યસેવા.',
+      enquireButton: 'આ સેવા માટે પૂછપરછ કરો',
+    },
+    appointmentPage: {
+      title: 'એપોઇન્ટમેન્ટ બુક કરો',
+      subtitle:
+        'WhatsApp પર તમારો પસંદગીનો સમય મોકલો અથવા ક્લિનિક પર સીધો ફોન કરો.',
+      nameLabel: 'દર્દીનું નામ',
+      namePlaceholder: 'પૂરું નામ લખો',
+      phoneLabel: 'ફોન નંબર',
+      phonePlaceholder: '૧૦ અંકનો મોબાઇલ નંબર',
+      serviceLabel: 'સેવા પસંદ કરો',
+      slotLabel: 'પસંદગીનો સમય',
+      morningOption: 'સવાર (10:00 AM – 1:00 PM)',
+      eveningOption: 'સાંજ (5:00 PM – 8:00 PM)',
+      notesLabel: 'ટૂંકી નોંધ (વૈકલ્પિક)',
+      notesPlaceholder: 'તમારી તકલીફ અથવા પ્રશ્ન લખો',
+      submitButton: 'WhatsApp પૂછપરછ મોકલો',
+      sentConfirmation:
+        'તમારો WhatsApp સંદેશ તૈયાર છે. જો આપમેળે ન ખૂલે તો નીચેની લિંક વાપરો અથવા 9033212158 પર ફોન કરો.',
+      directCallLabel: 'સીધો ફોન કરવો છે?',
+      directCallAction: 'ફોન કરો 9033212158',
+      validationError: 'કૃપા કરીને તમારું નામ અને સાચો ફોન નંબર દાખલ કરો.',
+    },
+    aboutPage: {
+      title: 'અમારા વિશે અને સંપર્ક',
+      subtitle:
+        'સિંગણપોર, કતારગામમાં વિશ્વાસ અને કરુણા સાથે વ્યક્તિગત આરોગ્ય સંભાળ.',
+      visitHeading: 'ક્લિનિકની મુલાકાત લો',
+      directionsLink: 'Google Maps પર જુઓ',
     },
   },
   hi: {
-    brand: {
-      name: 'ब्रह्माणी क्लिनिक',
-      subtitle: 'स्किन केयर और सामान्य स्वास्थ्य',
-      logoPlaceholderAria: 'क्लिनिक लोगो स्थान',
-    },
+    clinicName: 'ब्राह्मणी क्लिनिक एंड स्किन केयर',
     nav: {
       home: 'होम',
-      services: 'सेवाएँ',
+      services: 'सेवाएं',
       appointment: 'अपॉइंटमेंट',
-      about: 'हमारे बारे में',
+      about: 'हमारे बारे में और संपर्क',
       bookCta: 'अपॉइंटमेंट बुक करें',
-      openMenu: 'मेनू खोलें',
-      closeMenu: 'मेनू बंद करें',
-      languageLabel: 'भाषा चुनें',
+      menuOpen: 'मेनू खोलें',
+      menuClose: 'मेनू बंद करें',
     },
     hero: {
-      eyebrow: 'कतारगाम, सूरत',
-      title: 'त्वचा, बालों और परिवार की सेहत के लिए भरोसेमंद देखभाल।',
-      description:
-        'त्वचा, बाल, महिला स्वास्थ्य और पूरे परिवार की रोज़मर्रा की देखभाल के लिए शांत और आसान सलाह — एक ही जगह पर।',
+      locationTag: 'कतारगाम, सूरत',
+      headline: 'आपका स्वास्थ्य, त्वचा और सौंदर्य सर्वोत्तम देखभाल के हकदार हैं।',
+      subtitle:
+        'ब्राह्मणी क्लिनिक एंड स्किन केयर में आपका स्वागत है, जहाँ करुणामय स्वास्थ्य सेवा और व्यक्तिगत त्वचा व बालों की देखभाल एक साथ मिलती है।',
       primaryCta: 'अपॉइंटमेंट बुक करें',
-      secondaryCta: 'WhatsApp करें',
-      trustValue: '10 साल का',
-      trustLabel: 'क्लिनिकल अनुभव',
-      illustrationNote: 'प्रतीकात्मक चित्र · क्लिनिक की तस्वीरें जल्द आएँगी',
-      cardTitle: 'हर विज़िट पर आराम और भरोसा',
-      cardSubtitle: 'English · ગુજરાતી · हिन्दी',
-      morningBadge: 'सुबह',
-      eveningBadge: 'शाम',
+      whatsappCta: 'WhatsApp करें',
+      imageAlt: 'ब्राह्मणी क्लिनिक एंड स्किन केयर का शांत रिसेप्शन',
+      highlightExp: '10 वर्षों का क्लिनिकल अनुभव',
+      highlightHours: 'सुबह और शाम क्लिनिक समय',
     },
     intro: {
-      eyebrow: 'क्लिनिक के बारे में',
-      title: 'कतारगाम, सूरत में शांत और आसान स्वास्थ्य सेवा।',
-      paragraph1:
-        '4, गीता कॉम्प्लेक्स, सिंगणपोर, कतारगाम में स्थित ब्रह्माणी क्लिनिक एंड स्किन केयर एक शांत और अपनापन भरा क्लिनिक है, जहाँ हर मरीज़ की बात ध्यान से सुनी जाती है।',
-      paragraph2:
-        'हम आपकी त्वचा, बालों और सामान्य सेहत के लिए साफ़ और सही सलाह देते हैं, ताकि आप हमेशा निश्चिंत महसूस करें।',
-      highlights: [
-        { label: 'स्थान', value: 'सिंगणपोर, कतारगाम, सूरत' },
-        { label: 'भाषाएँ', value: 'अंग्रेज़ी, गुजराती और हिंदी' },
-        { label: 'देखभाल', value: 'त्वचा, बाल, महिला और परिवार' },
-      ],
+      heading: 'ब्राह्मणी क्लिनिक एंड स्किन केयर में आपका स्वागत है',
+      p1: 'कतारगाम, सूरत में त्वचा की देखभाल, बालों की देखभाल, महिला स्वास्थ्य और सामान्य स्वास्थ्य सेवा के लिए आपका विश्वसनीय केंद्र।',
+      p2: 'हम विश्वास, करुणा और समर्पण के साथ रोगी-केंद्रित देखभाल प्रदान करने में विश्वास रखते हैं।',
+      pillSkin: 'त्वचा व बालों की देखभाल',
+      pillWomen: 'महिला व बाल स्वास्थ्य',
+      pillGeneral: 'सामान्य स्वास्थ्य सेवा',
     },
     doctor: {
-      eyebrow: 'डॉक्टर से मिलें',
+      heading: 'हमारी डॉक्टर से मिलें',
       name: 'डॉ. जयश्री पी. काकड़िया',
       qualifications: 'B.H.M.S., C.G.O.',
-      experienceBadge: '10 साल का अनुभव',
-      bio: '10 साल के अनुभव के साथ डॉ. जयश्री पी. काकड़िया हर बात ध्यान से सुनती हैं और त्वचा, बालों, महिला स्वास्थ्य व परिवार की सामान्य सेहत के लिए साफ़ और सही सलाह देती हैं।',
-      details: [
-        { label: 'योग्यता', value: 'B.H.M.S., C.G.O.' },
-        { label: 'अनुभव', value: '10 साल का अनुभव' },
-        { label: 'स्थान', value: 'कतारगाम, सूरत' },
-      ],
-      photoPlaceholderTitle: 'डॉक्टर की तस्वीर',
-      photoPlaceholderSubtitle: 'तस्वीर जल्द जोड़ी जाएगी',
-      cta: 'अपॉइंटमेंट लें',
+      experience: '10 वर्षों का क्लिनिकल अनुभव',
+      bio: 'करुणामय और रोगी-केंद्रित स्वास्थ्य सेवा प्रदान करने के लिए समर्पित।',
+      imageAlt: 'डॉ. जयश्री पी. काकड़िया, B.H.M.S., C.G.O.',
+      bookWithDoctor: 'अपॉइंटमेंट बुक करें',
+      aboutLink: 'क्लिनिक और संपर्क जानकारी',
     },
     services: {
-      eyebrow: 'हमारी सेवाएँ',
-      title: 'आपके और परिवार के लिए देखभाल',
-      description:
-        'हमारे क्लिनिक में उपलब्ध छह मुख्य सेवाएँ देखें। पूरी जानकारी सेवाएँ पेज पर मिलेगी।',
-      exploreCta: 'जानें',
-      viewAllCta: 'सभी सेवाएँ देखें',
+      heading: 'हमारी प्रमुख सेवाएं',
+      viewAll: 'सभी सेवाएं देखें',
       items: [
         {
-          id: 'skin-care',
-          title: 'त्वचा देखभाल',
-          description:
-            'रोज़मर्रा की त्वचा समस्याओं और सही देखभाल के लिए आसान और भरोसेमंद सलाह।',
+          id: 'skin',
+          title: 'स्किन केयर (त्वचा देखभाल)',
+          description: 'मुंहासे, एक्जिमा, त्वचा रोग और केमिकल पीलिंग।',
+          details:
+            'मुंहासे, एक्जिमा, दाग-धब्बों और चिकित्सकीय देखरेख में केमिकल पीलिंग के लिए कोमल और सटीक उपचार।',
         },
         {
-          id: 'laser-hair-removal',
-          title: 'लेज़र हेयर रिमूवल',
-          description:
-            'बाल कम करने के विकल्प और पहले-बाद की देखभाल के बारे में जानकारी लें।',
+          id: 'laser',
+          title: 'लेजर हेयर रिमूवल',
+          description: 'अंडरआर्म, अपर लिप और चेहरे के अनचाहे बालों का लेजर उपचार।',
+          details:
+            'अंडरआर्म्स, अपर लिप और चेहरे के संवेदनशील हिस्सों के लिए सुरक्षित व आरामदायक लेजर हेयर रिडक्शन।',
         },
         {
-          id: 'hair-care',
-          title: 'बालों की देखभाल',
-          description:
-            'बालों और स्कैल्प से जुड़ी आम समस्याओं के लिए सही सलाह और मार्गदर्शन।',
+          id: 'hair',
+          title: 'हेयर केयर (बालों की देखभाल)',
+          description: 'बाल झड़ना और डैंड्रफ का उपचार।',
+          details:
+            'बाल झड़ने, पतले होने और डैंड्रफ के मूल कारण की जांच के साथ व्यावहारिक देखभाल और उपचार।',
         },
         {
-          id: 'womens-healthcare',
-          title: 'महिला स्वास्थ्य',
-          description:
-            'हर उम्र की महिलाओं के लिए सम्मानजनक और गोपनीय स्वास्थ्य सलाह।',
+          id: 'womens',
+          title: 'महिला स्वास्थ्य सेवा',
+          description: 'महिला स्वास्थ्य, मासिक धर्म की समस्याएं और गर्भावस्था जांच।',
+          details:
+            'मासिक अनियमितता, हार्मोनल संतुलन और नियमित प्रसवपूर्व जांच के लिए संवेदनशील व गोपनीय देखभाल।',
         },
         {
-          id: 'general-healthcare',
-          title: 'सामान्य स्वास्थ्य',
-          description:
-            'पूरे परिवार की रोज़मर्रा की स्वास्थ्य ज़रूरतों के लिए आसान और साफ़ सलाह।',
+          id: 'general',
+          title: 'सामान्य स्वास्थ्य सेवा',
+          description: 'बुखार, पेट दर्द, जोड़ों का दर्द और सामान्य स्वास्थ्य समस्याएं।',
+          details:
+            'मौसमी बुखार, पाचन की परेशानी, जोड़ों के दर्द और रोज़मर्रा की स्वास्थ्य समस्याओं का प्राथमिक उपचार।',
         },
         {
-          id: 'child-healthcare',
-          title: 'बच्चों का स्वास्थ्य',
-          description:
-            'बच्चों की सेहत और रोज़मर्रा की देखभाल के लिए प्यार भरी और भरोसेमंद सलाह।',
+          id: 'child',
+          title: 'बाल स्वास्थ्य सेवा',
+          description: 'शिशु एवं बाल देखभाल, बचपन की बीमारियाँ और टीकाकरण।',
+          details:
+            'बच्चों के सामान्य बुखार, संक्रमण, पोषण मार्गदर्शन और नियमित टीकाकरण के लिए स्नेहपूर्ण देखभाल।',
         },
       ],
     },
     values: {
-      eyebrow: 'हमारे मूल्य',
-      title: 'हर विज़िट के पीछे चार आसान बातें',
-      description: 'जो हमारी देखभाल को सबसे अलग बनाती हैं।',
+      heading: 'ब्राह्मणी क्लिनिक क्यों चुनें?',
       items: [
         {
           id: 'trust',
-          title: 'भरोसा',
-          description: 'सही सलाह, साफ़ बात और आपकी निजता का पूरा सम्मान।',
+          title: 'विश्वास',
+          description: 'रोगी-केंद्रित देखभाल के माध्यम से भरोसा बनाना।',
         },
         {
           id: 'service',
           title: 'सेवा',
-          description: 'हर मरीज़ पर पूरा ध्यान और भरोसेमंद देखभाल।',
+          description: 'समर्पण के साथ मरीजों की सेवा करने के लिए प्रतिबद्ध।',
         },
         {
           id: 'compassion',
           title: 'करुणा',
-          description: 'धैर्य, अपनेपन और प्यार से हर बात सुनना।',
+          description: 'हर मरीज को समझना और आत्मीयता से देखभाल करना।',
         },
         {
           id: 'health',
           title: 'स्वास्थ्य',
-          description: 'हर व्यक्ति और परिवार को स्वस्थ रखने की कोशिश।',
+          description: 'आपके स्वास्थ्य और कल्याण को सर्वोच्च प्राथमिकता देना।',
         },
       ],
     },
     hours: {
-      eyebrow: 'क्लिनिक समय',
-      title: 'मिलने के लिए तैयार हैं?',
-      description:
-        'सुबह या शाम के समय आएँ। आने से पहले फ़ोन या WhatsApp से समय पक्का कर लें।',
+      heading: 'क्लिनिक खुलने का समय',
       morningLabel: 'सुबह',
+      morningTime: '10:00 AM – 1:00 PM',
       eveningLabel: 'शाम',
-      daysNote: 'क्लिनिक किन दिनों में खुलेगा यह अभी तय नहीं है — आने से पहले फ़ोन या WhatsApp करें।',
-      bookCta: 'अपॉइंटमेंट बुक करें',
-      whatsappCta: 'WhatsApp करें',
-      phoneLabel: 'फ़ोन या WhatsApp',
+      eveningTime: '5:00 PM – 8:00 PM',
+      note: 'कार्यदिवस अभी निश्चित किए जाने हैं।',
+      callClinic: '9033212158 पर कॉल करें',
+    },
+    cta: {
+      heading: 'आपका स्वास्थ्य हमारे लिए महत्वपूर्ण है।',
+      description:
+        'बेहतर स्वास्थ्य और देखभाल की ओर पहला कदम बढ़ाएं। अपॉइंटमेंट की जानकारी के लिए ब्राह्मणी क्लिनिक एंड स्किन केयर से संपर्क करें।',
+      primaryButton: 'आज ही अपॉइंटमेंट बुक करें',
+      whatsappNote: 'अपॉइंटमेंट पूछताछ के लिए WhatsApp के माध्यम से जुड़ें।',
+      whatsappButton: 'WhatsApp करें',
+      visitTitle: 'क्लिनिक का पता',
+      contactTitle: 'फोन और WhatsApp',
     },
     footer: {
-      tagline:
-        'कतारगाम, सूरत में त्वचा, बाल, महिला स्वास्थ्य और परिवार की देखभाल के लिए भरोसेमंद क्लिनिक।',
-      quickLinksTitle: 'मेनू',
-      contactTitle: 'संपर्क',
-      languageTitle: 'भाषा',
-      whatsappCta: 'WhatsApp पर मैसेज करें',
-      hoursSummary: 'सुबह: 10:00 AM – 1:00 PM · शाम: 5:00 PM – 8:00 PM',
-      copyright: 'सभी अधिकार सुरक्षित।',
+      addressLabel: 'पता',
+      address: '4, गीता कॉम्प्लेक्स, सिंगणपोर, कतारगाम, सूरत, गुजरात, भारत।',
+      phoneLabel: 'फोन',
+      whatsappLabel: 'WhatsApp',
+      quickLinksLabel: 'त्वरित लिंक',
+      copyright: 'ब्राह्मणी क्लिनिक एंड स्किन केयर।',
     },
-    placeholders: {
-      noticeEyebrow: 'जल्द आ रहा है',
-      servicesTitle: 'सेवाएँ पेज',
-      appointmentTitle: 'अपॉइंटमेंट पेज',
-      aboutTitle: 'हमारे बारे में पेज',
-      message:
-        'होम पेज को मंज़ूरी मिलने के बाद यह पेज अगले चरण में बनाया जाएगा।',
-      backHome: 'होम पर वापस जाएँ',
+    servicesPage: {
+      title: 'ब्राह्मणी क्लिनिक एंड स्किन केयर की सेवाएं',
+      subtitle:
+        'कतारगाम, सूरत में डॉ. जयश्री पी. काकड़िया के मार्गदर्शन में त्वचा, बाल, महिला और पारिवारिक स्वास्थ्य सेवाएं।',
+      enquireButton: 'इस सेवा के बारे में पूछें',
+    },
+    appointmentPage: {
+      title: 'अपॉइंटमेंट बुक करें',
+      subtitle:
+        'अपनी सुविधा का समय WhatsApp पर भेजें या सीधे क्लिनिक पर कॉल करें।',
+      nameLabel: 'मरीज का नाम',
+      namePlaceholder: 'पूरा नाम लिखें',
+      phoneLabel: 'फोन नंबर',
+      phonePlaceholder: '10 अंकों का मोबाइल नंबर',
+      serviceLabel: 'सेवा या समस्या चुनें',
+      slotLabel: 'पसंदीदा समय',
+      morningOption: 'सुबह (10:00 AM – 1:00 PM)',
+      eveningOption: 'शाम (5:00 PM – 8:00 PM)',
+      notesLabel: 'संक्षिप्त विवरण (वैकल्पिक)',
+      notesPlaceholder: 'कोई लक्षण या प्रश्न लिखें',
+      submitButton: 'WhatsApp संदेश भेजें',
+      sentConfirmation:
+        'आपका WhatsApp संदेश तैयार है। यदि WhatsApp अपने आप नहीं खुला, तो नीचे दिए लिंक का उपयोग करें या 9033212158 पर कॉल करें।',
+      directCallLabel: 'सीधे कॉल करना चाहेंगे?',
+      directCallAction: '9033212158 पर कॉल करें',
+      validationError: 'कृपया अपना नाम और सही फोन नंबर दर्ज करें।',
+    },
+    aboutPage: {
+      title: 'हमारे बारे में और संपर्क',
+      subtitle:
+        'सिंगणपोर, कतारगाम में विश्वास और करुणा के साथ व्यक्तिगत स्वास्थ्य देखभाल।',
+      visitHeading: 'क्लिनिक का पता',
+      directionsLink: 'Google Maps पर देखें',
     },
   },
 }
