@@ -1,211 +1,273 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
-import { CLINIC_INFO } from '../data/clinicInfo'
-import { LANGUAGES } from '../data/translations'
-import { useLanguage } from '../context/LanguageContext'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { CalendarCheck, Globe, Menu, X } from 'lucide-react'
+import { CLINIC_CONFIG } from '../config/clinicConfig'
+import { ClinicLogo } from './ClinicLogo'
 
-function ClinicMark() {
-  return (
-    <svg
-      width="28"
-      height="28"
-      viewBox="0 0 36 36"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <rect width="36" height="36" rx="9" fill="#6E4BA3" />
-      <path
-        d="M18 8C14.8 11.8 13.5 15.2 13.5 18.2C13.5 21.1 15.5 23.5 18 24.5C20.5 23.5 22.5 21.1 22.5 18.2C22.5 15.2 21.2 11.8 18 8Z"
-        fill="#FDF2F7"
-      />
-      <path
-        d="M11 14.5C9.5 17.5 10.2 21.6 14.5 23.8C13.1 21.4 12.6 18.2 11 14.5Z"
-        fill="#F5D0E2"
-      />
-      <path
-        d="M25 14.5C26.5 17.5 25.8 21.6 21.5 23.8C22.9 21.4 23.4 18.2 25 14.5Z"
-        fill="#F5D0E2"
-      />
-      <circle cx="18" cy="27.2" r="1.4" fill="#E7A7C6" />
-    </svg>
-  )
-}
+export function Header({
+  language,
+  onLanguageChange,
+  copy,
+  currentPage,
+  onNavigateHome,
+  onNavigateServices,
+  onNavigateAbout,
+}) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
 
-export function Header() {
-  const { lang, setLang, copy } = useLanguage()
-  const [mobileOpen, setMobileOpen] = useState(false)
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [mobileMenuOpen])
 
   const navItems = [
-    { to: CLINIC_INFO.routes.home, label: copy.nav.home, end: true },
-    { to: CLINIC_INFO.routes.services, label: copy.nav.services },
-    { to: CLINIC_INFO.routes.appointment, label: copy.nav.appointment },
-    { to: CLINIC_INFO.routes.about, label: copy.nav.about },
+    {
+      id: 'home',
+      href: `#${CLINIC_CONFIG.sectionIds.home}`,
+      label: copy.nav.home,
+      isActive: currentPage === 'home',
+      onClick: (e) => {
+        e.preventDefault()
+        setMobileMenuOpen(false)
+        onNavigateHome(CLINIC_CONFIG.sectionIds.home)
+      },
+    },
+    {
+      id: 'services',
+      href: '#/services',
+      label: copy.nav.services,
+      isActive: currentPage === 'services',
+      onClick: (e) => {
+        e.preventDefault()
+        setMobileMenuOpen(false)
+        onNavigateServices()
+      },
+    },
+    {
+      id: 'about',
+      href: '#/about',
+      label: copy.nav.about,
+      isActive: currentPage === 'about',
+      onClick: (e) => {
+        e.preventDefault()
+        setMobileMenuOpen(false)
+        onNavigateAbout()
+      },
+    },
+    {
+      id: 'contact',
+      href: `#${CLINIC_CONFIG.sectionIds.contact}`,
+      label: copy.nav.contact,
+      isActive: false,
+      onClick: (e) => {
+        e.preventDefault()
+        setMobileMenuOpen(false)
+        onNavigateHome(CLINIC_CONFIG.sectionIds.contact)
+      },
+    },
   ]
 
   return (
-    <header className="sticky top-0 z-40 border-b border-purple-200/70 bg-pink-50/85 backdrop-blur-md">
-      <div className="mx-auto flex min-h-[76px] max-w-6xl items-center justify-between gap-4 px-5 py-2 sm:px-8">
-        <Link
-          to={CLINIC_INFO.routes.home}
-          onClick={() => setMobileOpen(false)}
-          className="flex shrink-0 items-center gap-3 text-plum no-underline"
-        >
-          <ClinicMark />
-          <span className="whitespace-nowrap text-[15.5px] font-semibold tracking-tight sm:text-[16.5px]">
-            {copy.clinicName}
-          </span>
-        </Link>
+    <header
+      className={`sticky top-0 z-50 w-full transition-[background-color,box-shadow,border-color] duration-200 border-b ${
+        scrolled
+          ? 'bg-white/95 backdrop-blur-md border-lavender-border shadow-[0_8px_28px_-12px_rgba(73,56,83,0.12)]'
+          : 'bg-white/90 backdrop-blur-sm border-lavender-border/75'
+      }`}
+    >
+      <div
+        aria-hidden="true"
+        className="h-0.5 w-full bg-gradient-to-r from-soft-pink via-accent-pink to-primary-purple"
+      />
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-1 lg:flex xl:gap-2"
-        >
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                `relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors xl:px-4 xl:text-[14.5px] ${
-                  isActive
-                    ? 'text-pink-accent'
-                    : 'text-mauve hover:bg-purple-100/60 hover:text-plum'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-purple-100"
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="hidden shrink-0 items-center gap-2.5 lg:flex xl:gap-3">
-          <div
-            role="group"
-            aria-label="Language"
-            className="inline-flex items-center rounded-full border border-purple-200/80 bg-purple-100/90 p-0.5"
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 sm:h-18 items-center justify-between gap-3">
+          <a
+            href={`#${CLINIC_CONFIG.sectionIds.home}`}
+            onClick={(e) => {
+              e.preventDefault()
+              setMobileMenuOpen(false)
+              onNavigateHome(CLINIC_CONFIG.sectionIds.home)
+            }}
+            className="min-w-0 rounded-xl py-1 pr-2 transition-opacity hover:opacity-90"
           >
-            {LANGUAGES.map((item) => {
-              const active = lang === item.code
-              return (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => setLang(item.code)}
-                  aria-pressed={active}
-                  className={`relative cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1 text-[12.5px] font-medium transition-colors xl:px-3 xl:text-[13px] ${
-                    active ? 'text-plum' : 'text-mauve hover:text-plum'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="lang-pill"
-                      transition={{ type: 'spring', stiffness: 440, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-white shadow-xs"
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </button>
-              )
-            })}
+            <ClinicLogo clinicName={copy.clinicName} />
+          </a>
+
+          {/* Desktop Navigation: Home, Services, About Us, Contact */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-6 xl:gap-8"
+          >
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={item.onClick}
+                aria-current={item.isActive ? 'page' : undefined}
+                className={`relative py-2 text-sm font-medium whitespace-nowrap transition-colors hover:text-primary-purple-deep after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:rounded-full after:bg-accent-pink after:transition-transform after:duration-200 ${
+                  item.isActive
+                    ? 'text-primary-purple-deep font-semibold after:scale-x-100'
+                    : 'text-deep-plum/90 after:scale-x-0 hover:after:scale-x-100'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Desktop Language Selector & Book Appointment CTA */}
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <div
+              role="group"
+              aria-label={copy.nav.languageLabel}
+              className="inline-flex items-center rounded-full border border-lavender-border bg-soft-neutral p-1"
+            >
+              <Globe
+                className="size-3.5 text-primary-purple ml-2 mr-1 shrink-0"
+                aria-hidden="true"
+              />
+              {CLINIC_CONFIG.languages.map((lang) => {
+                const active = language === lang.code
+                return (
+                  <button
+                    key={lang.code}
+                    type="button"
+                    onClick={() => onLanguageChange(lang.code)}
+                    aria-pressed={active}
+                    className={`rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-white text-deep-plum font-semibold shadow-2xs'
+                        : 'text-plum-muted hover:text-deep-plum'
+                    }`}
+                  >
+                    {lang.nativeLabel}
+                  </button>
+                )
+              })}
+            </div>
+
+            <a
+              href={`#${CLINIC_CONFIG.sectionIds.appointment}`}
+              onClick={(e) => {
+                e.preventDefault()
+                onNavigateHome(CLINIC_CONFIG.sectionIds.appointment)
+              }}
+              className="inline-flex items-center gap-2 rounded-full bg-primary-purple-deep px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap shadow-sm transition-colors hover:bg-deep-plum"
+            >
+              <CalendarCheck className="size-4 shrink-0" aria-hidden="true" />
+              <span>{copy.nav.bookAppointment}</span>
+            </a>
           </div>
 
-          <Link
-            to={CLINIC_INFO.routes.appointment}
-            className="inline-flex items-center whitespace-nowrap rounded-full bg-pink-accent px-4.5 py-2 text-[13.5px] font-medium text-white shadow-[0_8px_20px_-8px_rgba(156,59,104,0.5)] transition-colors hover:bg-pink-accent-dark xl:px-5 xl:text-[14px]"
+          {/* Mobile Hamburger Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation-drawer"
+            aria-label={mobileMenuOpen ? copy.nav.closeMenu : copy.nav.openMenu}
+            className="lg:hidden inline-flex items-center justify-center size-11 rounded-xl border border-lavender-border bg-soft-neutral text-deep-plum transition-colors hover:bg-blush-pink cursor-pointer shrink-0"
           >
-            {copy.nav.bookCta}
-          </Link>
+            {mobileMenuOpen ? (
+              <X className="size-5" aria-hidden="true" />
+            ) : (
+              <Menu className="size-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? copy.nav.menuClose : copy.nav.menuOpen}
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-purple-200 bg-purple-100 text-plum lg:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
 
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
-        {mobileOpen && (
+        {mobileMenuOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-purple-200 bg-pink-50 lg:hidden"
+            id="mobile-navigation-drawer"
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden overflow-hidden border-t border-lavender-border bg-white"
           >
-            <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 sm:px-8">
-              <nav aria-label="Mobile" className="flex flex-col gap-1">
-                {navItems.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.end}
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `rounded-lg px-3 py-2.5 text-[15.5px] font-medium ${
-                        isActive
-                          ? 'bg-purple-100 text-pink-accent'
-                          : 'text-mauve hover:bg-pink-100 hover:text-plum'
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                ))}
-              </nav>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-purple-200 pt-4">
+            <div className="mx-auto max-w-7xl px-4 py-4 space-y-4">
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-plum-muted flex items-center gap-1.5">
+                  <Globe className="size-3.5 text-primary-purple" aria-hidden="true" />
+                  <span>{copy.nav.languageLabel}</span>
+                </p>
                 <div
                   role="group"
-                  aria-label="Language"
-                  className="inline-flex items-center rounded-full border border-purple-200/80 bg-purple-100 p-0.5"
+                  aria-label={copy.nav.languageLabel}
+                  className="grid grid-cols-3 gap-2"
                 >
-                  {LANGUAGES.map((item) => {
-                    const active = lang === item.code
+                  {CLINIC_CONFIG.languages.map((lang) => {
+                    const active = language === lang.code
                     return (
                       <button
-                        key={item.code}
+                        key={lang.code}
                         type="button"
-                        onClick={() => setLang(item.code)}
+                        onClick={() => onLanguageChange(lang.code)}
                         aria-pressed={active}
-                        className={`cursor-pointer rounded-full px-3 py-1.5 text-[13px] font-medium ${
+                        className={`min-h-[44px] rounded-xl border px-2 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                           active
-                            ? 'bg-white text-plum shadow-xs'
-                            : 'text-mauve hover:text-plum'
+                            ? 'border-primary-purple bg-light-lavender text-deep-plum font-semibold'
+                            : 'border-lavender-border bg-soft-neutral text-plum-muted hover:bg-blush-pink'
                         }`}
                       >
-                        {item.label}
+                        {lang.nativeLabel}
                       </button>
                     )
                   })}
                 </div>
-
-                <Link
-                  to={CLINIC_INFO.routes.appointment}
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center rounded-full bg-pink-accent px-5 py-2 text-[14px] font-medium text-white hover:bg-pink-accent-dark"
-                >
-                  {copy.nav.bookCta}
-                </Link>
               </div>
+
+              <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
+                {navItems.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={item.onClick}
+                    aria-current={item.isActive ? 'page' : undefined}
+                    className={`flex min-h-[44px] items-center rounded-xl px-3 py-2.5 text-base font-medium transition-colors ${
+                      item.isActive
+                        ? 'bg-blush-pink text-primary-purple-deep font-semibold'
+                        : 'text-deep-plum hover:bg-blush-pink hover:text-primary-purple-deep'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+
+              <a
+                href={`#${CLINIC_CONFIG.sectionIds.appointment}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  setMobileMenuOpen(false)
+                  onNavigateHome(CLINIC_CONFIG.sectionIds.appointment)
+                }}
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary-purple-deep px-5 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-deep-plum"
+              >
+                <CalendarCheck className="size-5" aria-hidden="true" />
+                <span>{copy.nav.bookAppointment}</span>
+              </a>
             </div>
           </motion.div>
         )}
