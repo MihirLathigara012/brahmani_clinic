@@ -5,7 +5,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  X,
 } from 'lucide-react'
 import {
   CLINIC_CONFIG,
@@ -14,18 +13,10 @@ import {
 } from '../config/clinicConfig'
 import { MotionReveal } from './MotionSection'
 
-export function AppointmentBannerSection({
-  copy,
-  selectedServiceId,
-  onClearService,
-}) {
-  const selectedService = copy.services.items.find(
-    (item) => item.id === selectedServiceId
-  )
-
+export function AppointmentBannerSection({ copy, onBookAppointment }) {
   return (
     <section
-      id={CLINIC_CONFIG.sectionIds.appointment}
+      id={CLINIC_CONFIG.sectionIds.appointmentBanner}
       className="bg-white py-16 sm:py-24"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -40,39 +31,18 @@ export function AppointmentBannerSection({
               <span>{copy.appointment.timingsLine}</span>
             </p>
 
-            {selectedService && (
-              <div className="mt-5 flex justify-center">
-                <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-primary-purple/30 bg-white px-4 py-1.5 text-sm text-deep-plum shadow-2xs">
-                  <span className="text-plum-muted">
-                    {copy.appointment.selectedServicePrefix}
-                  </span>
-                  <span className="font-semibold text-primary-purple-deep">
-                    {selectedService.title}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={onClearService}
-                    aria-label={copy.appointment.clearService}
-                    className="inline-flex items-center gap-1 rounded-full bg-blush-pink px-2.5 py-0.5 text-xs font-medium text-deep-plum transition-colors hover:bg-soft-pink cursor-pointer"
-                  >
-                    <span>{copy.appointment.clearService}</span>
-                    <X className="size-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            )}
-
             <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
-              <a
-                href={getPhoneHref()}
-                className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-primary-purple-deep px-8 py-3 text-sm sm:text-base font-semibold text-white shadow-sm transition-colors hover:bg-deep-plum"
+              <button
+                type="button"
+                onClick={onBookAppointment}
+                className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-primary-purple-deep px-8 py-3 text-sm sm:text-base font-semibold text-white shadow-sm transition-colors hover:bg-deep-plum cursor-pointer"
               >
                 <CalendarCheck className="size-4.5 shrink-0" aria-hidden="true" />
                 <span>{copy.appointment.bookCta}</span>
-              </a>
+              </button>
 
               <a
-                href={getWhatsAppHref(selectedService?.title)}
+                href={getWhatsAppHref(copy)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full border border-lavender-border bg-white px-8 py-3 text-sm sm:text-base font-semibold text-deep-plum shadow-2xs transition-colors hover:bg-light-lavender/70 hover:border-primary-purple/45"

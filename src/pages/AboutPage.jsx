@@ -17,7 +17,12 @@ import { CLINIC_CONFIG, getPhoneHref, getWhatsAppHref } from '../config/clinicCo
 import { ClinicIcon } from '../components/ClinicIcon'
 import { MotionReveal } from '../components/MotionSection'
 
-export function AboutPage({ copy, onNavigateHome, onNavigateServices }) {
+export function AboutPage({
+  copy,
+  onNavigateHome,
+  onNavigateServices,
+  onNavigateAppointment,
+}) {
   return (
     <>
       {/* About Hero Banner */}
@@ -259,16 +264,14 @@ export function AboutPage({ copy, onNavigateHome, onNavigateServices }) {
                   <div className="flex flex-col sm:flex-row gap-3 pt-2">
                     <button
                       type="button"
-                      onClick={() =>
-                        onNavigateHome(CLINIC_CONFIG.sectionIds.appointment)
-                      }
+                      onClick={() => onNavigateAppointment()}
                       className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary-purple-deep px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-deep-plum cursor-pointer"
                     >
                       <CalendarCheck className="size-4.5" aria-hidden="true" />
                       <span>{copy.appointment.bookCta}</span>
                     </button>
                     <a
-                      href={getWhatsAppHref()}
+                      href={getWhatsAppHref(copy)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-lavender-border bg-white px-6 py-3 text-sm font-semibold text-deep-plum transition-colors hover:bg-light-lavender/70"

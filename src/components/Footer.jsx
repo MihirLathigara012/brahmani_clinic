@@ -13,11 +13,13 @@ export function Footer({
   onNavigateHome,
   onNavigateServices,
   onNavigateAbout,
+  onNavigateAppointment,
+  onNavigateContact,
 }) {
   const quickLinks = [
     {
       id: 'home',
-      href: `#${CLINIC_CONFIG.sectionIds.home}`,
+      href: '/',
       label: copy.nav.home,
       onClick: (e) => {
         e.preventDefault()
@@ -26,7 +28,7 @@ export function Footer({
     },
     {
       id: 'services',
-      href: '#/services',
+      href: '/services',
       label: copy.nav.services,
       onClick: (e) => {
         e.preventDefault()
@@ -35,7 +37,7 @@ export function Footer({
     },
     {
       id: 'about',
-      href: '#/about',
+      href: '/about',
       label: copy.nav.about,
       onClick: (e) => {
         e.preventDefault()
@@ -43,12 +45,21 @@ export function Footer({
       },
     },
     {
+      id: 'appointment',
+      href: '/appointment',
+      label: copy.nav.bookAppointment,
+      onClick: (e) => {
+        e.preventDefault()
+        onNavigateAppointment()
+      },
+    },
+    {
       id: 'contact',
-      href: `#${CLINIC_CONFIG.sectionIds.contact}`,
+      href: '/contact',
       label: copy.nav.contact,
       onClick: (e) => {
         e.preventDefault()
-        onNavigateHome(CLINIC_CONFIG.sectionIds.contact)
+        onNavigateContact()
       },
     },
   ]
@@ -206,7 +217,7 @@ export function Footer({
               </a>
 
               <a
-                href={getWhatsAppHref()}
+                href={getWhatsAppHref(copy)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"

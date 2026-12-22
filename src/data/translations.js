@@ -4,6 +4,13 @@ export const TRANSLATIONS = {
     clinicName: 'Brahmani Clinic & Skin Care',
     locationTag: 'Katargam, Surat',
 
+    whatsappMessages: {
+      general:
+        'Hello Brahmani Clinic & Skin Care, I would like to enquire about an appointment.',
+      forServiceTemplate:
+        'Hello Brahmani Clinic & Skin Care, I would like to enquire about an appointment for {service}.',
+    },
+
     nav: {
       home: 'Home',
       services: 'Services',
@@ -282,6 +289,125 @@ export const TRANSLATIONS = {
         'Calm clinic still-life with frosted dropper vial, pink quartz, and lavender stems',
     },
 
+    appointmentPage: {
+      backToHome: 'Back to Home',
+      kicker: 'WhatsApp Appointment Enquiry',
+      headline: 'Book Your Appointment',
+      subtitle:
+        'Request your preferred consultation slot in under a minute — no account or login needed. Your details open directly in WhatsApp so you can review and send your message to our clinic.',
+      formHeading: 'Patient Enquiry Details',
+      requiredNote: 'Required fields are marked with *',
+      fields: {
+        nameLabel: 'Patient Name *',
+        namePlaceholder: 'Enter full name',
+        mobileLabel: 'Mobile Number *',
+        mobilePlaceholder: 'e.g. 98765 43210',
+        serviceLabel: 'Preferred Service *',
+        servicePlaceholder: 'Select a healthcare service',
+        generalEnquiryOption: 'General Consultation / Not Sure',
+        dateLabel: 'Preferred Date *',
+        timeLabel: 'Preferred Time *',
+        timePlaceholder: 'Select preferred session or time',
+        messageLabel: 'Additional Message (Optional)',
+        messagePlaceholder:
+          'Briefly mention any concern or preference (optional)',
+      },
+      timeOptions: [
+        { value: 'Morning (10:00 AM – 1:00 PM)', label: 'Morning (10:00 AM – 1:00 PM)' },
+        { value: 'Morning (10:00 – 11:30 AM)', label: 'Morning (10:00 – 11:30 AM)' },
+        { value: 'Morning (11:30 AM – 1:00 PM)', label: 'Morning (11:30 AM – 1:00 PM)' },
+        { value: 'Evening (5:00 PM – 8:00 PM)', label: 'Evening (5:00 PM – 8:00 PM)' },
+        { value: 'Evening (5:00 – 6:30 PM)', label: 'Evening (5:00 – 6:30 PM)' },
+        { value: 'Evening (6:30 – 8:00 PM)', label: 'Evening (6:30 – 8:00 PM)' },
+      ],
+      errors: {
+        nameRequired: 'Please enter the patient’s name (at least 2 characters).',
+        mobileRequired: 'Please enter a valid 10-digit mobile number.',
+        serviceRequired: 'Please select your preferred service.',
+        dateRequired: 'Please select a preferred date.',
+        datePast: 'Past dates cannot be selected. Please choose today or an upcoming date.',
+        timeRequired: 'Please select a preferred clinic session or time.',
+      },
+      submitCta: 'Send Appointment Request',
+      whatsappHelper: 'Opens WhatsApp with your formatted enquiry for review before sending.',
+      reviewBox: {
+        title: 'Your WhatsApp enquiry is ready',
+        description:
+          'Please review the pre-filled message in WhatsApp and tap Send to deliver your appointment request to our clinic desk.',
+        openWhatsappCta: 'Open WhatsApp',
+        messagePreviewLabel: 'Message preview',
+      },
+      whatsappTemplate: {
+        greeting: 'Hello Brahmani Clinic & Skin Care,',
+        intro: 'I would like to request an appointment with the following details:',
+        name: 'Patient Name',
+        mobile: 'Mobile Number',
+        service: 'Preferred Service',
+        date: 'Preferred Date',
+        time: 'Preferred Time',
+        message: 'Additional Message',
+        closing: 'Please let me know the available slot. Thank you.',
+      },
+      sidebar: {
+        hoursHeading: 'Clinic Consultation Hours',
+        locationHeading: 'Clinic Location & Direct Call',
+        howItWorksHeading: 'Quick 3-Step Enquiry',
+        steps: [
+          'Fill in your details and choose a preferred date and session.',
+          'Tap "Send Appointment Request" to generate your WhatsApp message.',
+          'Review the pre-filled details in WhatsApp and tap Send.',
+        ],
+      },
+    },
+
+    contactPage: {
+      backToHome: 'Back to Home',
+      kicker: 'Get in Touch',
+      headline: 'Contact Us',
+      subtitle:
+        'Reach out to Brahmani Clinic & Skin Care in Katargam, Surat by phone or WhatsApp, view our morning and evening clinic hours, or get directions to our clinic.',
+      directHeading: 'Phone & WhatsApp',
+      callLabel: 'Clinic Phone',
+      callAction: 'Call +91 90332 12158',
+      whatsappAction: 'Chat on WhatsApp',
+      addressHeading: 'Clinic Address & Directions',
+      coordinatesLabel: 'Coordinates: 21°13\'36.6"N 72°49\'27.9"E',
+      hoursHeading: 'Consultation Hours',
+      formHeading: 'Send a General Enquiry',
+      formSubtext:
+        'Have a question before booking? Send your message directly to our clinic on WhatsApp.',
+      fields: {
+        nameLabel: 'Your Name *',
+        namePlaceholder: 'Enter your name',
+        mobileLabel: 'Mobile Number *',
+        mobilePlaceholder: 'e.g. 98765 43210',
+        messageLabel: 'Your Message *',
+        messagePlaceholder: 'Write your question or enquiry here',
+      },
+      errors: {
+        nameRequired: 'Please enter your name (at least 2 characters).',
+        mobileRequired: 'Please enter a valid 10-digit mobile number.',
+        messageRequired: 'Please enter a brief message for the clinic.',
+      },
+      submitCta: 'Send Enquiry via WhatsApp',
+      reviewBox: {
+        title: 'Your WhatsApp message is ready',
+        description:
+          'Review the message below in WhatsApp and tap Send to reach our clinic desk.',
+        openWhatsappCta: 'Open WhatsApp',
+        messagePreviewLabel: 'Message preview',
+      },
+      whatsappTemplate: {
+        greeting: 'Hello Brahmani Clinic & Skin Care,',
+        intro: 'I have a general enquiry:',
+        name: 'Name',
+        mobile: 'Mobile Number',
+        message: 'Message',
+      },
+      readyToBookHeading: 'Looking to schedule a visit?',
+      readyToBookCta: 'Book Your Appointment',
+    },
+
     footer: {
       clinicInfoHeading: 'Clinic Information',
       quickLinksHeading: 'Quick Links',
@@ -302,6 +428,13 @@ export const TRANSLATIONS = {
     skipToContent: 'મુખ્ય સામગ્રી પર જાઓ',
     clinicName: 'બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર',
     locationTag: 'કતારગામ, સુરત',
+
+    whatsappMessages: {
+      general:
+        'નમસ્તે બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર, હું એપોઇન્ટમેન્ટ વિશે પૂછપરછ કરવા માંગુ છું.',
+      forServiceTemplate:
+        'નમસ્તે બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર, હું {service} માટે એપોઇન્ટમેન્ટ વિશે પૂછપરછ કરવા માંગુ છું.',
+    },
 
     nav: {
       home: 'હોમ',
@@ -574,6 +707,124 @@ export const TRANSLATIONS = {
       wellnessImageAlt: 'ગુલાબી ક્વાર્ટઝ અને લવંડર સાથે શાંત ક્લિનિકલ ડ્રોપર બોટલ',
     },
 
+    appointmentPage: {
+      backToHome: 'હોમ પર પાછા જાઓ',
+      kicker: 'વોટ્સએપ એપોઇન્ટમેન્ટ પૂછપરછ',
+      headline: 'એપોઇન્ટમેન્ટ બુક કરો',
+      subtitle:
+        'કોઈપણ ખાતા કે લોગિન વિના એક મિનિટમાં એપોઇન્ટમેન્ટ માટે વિનંતી મોકલો. તમારી વિગતો સીધી વોટ્સએપમાં ખૂલશે જ્યાં તમે સંદેશ તપાસીને મોકલી શકો છો.',
+      formHeading: 'દર્દીની વિગતો',
+      requiredNote: '* નિશાન ધરાવતી વિગતો ફરજિયાત છે',
+      fields: {
+        nameLabel: 'દર્દીનું નામ *',
+        namePlaceholder: 'પૂરું નામ લખો',
+        mobileLabel: 'મોબાઇલ નંબર *',
+        mobilePlaceholder: 'દા.ત. 98765 43210',
+        serviceLabel: 'પસંદગીની સેવા *',
+        servicePlaceholder: 'આરોગ્ય સેવા પસંદ કરો',
+        generalEnquiryOption: 'સામાન્ય પરામર્શ / અન્ય પૂછપરછ',
+        dateLabel: 'પસંદગીની તારીખ *',
+        timeLabel: 'પસંદગીનો સમય *',
+        timePlaceholder: 'સવાર અથવા સાંજનો સમય પસંદ કરો',
+        messageLabel: 'વધારાનો સંદેશ (વૈકલ્પિક)',
+        messagePlaceholder: 'તમારી તકલીફ અથવા ખાસ વિનંતી ટૂંકમાં લખો (વૈકલ્પિક)',
+      },
+      timeOptions: [
+        { value: 'Morning (10:00 AM – 1:00 PM)', label: 'સવાર (10:00 AM – 1:00 PM)' },
+        { value: 'Morning (10:00 – 11:30 AM)', label: 'સવાર (10:00 – 11:30 AM)' },
+        { value: 'Morning (11:30 AM – 1:00 PM)', label: 'સવાર (11:30 AM – 1:00 PM)' },
+        { value: 'Evening (5:00 PM – 8:00 PM)', label: 'સાંજ (5:00 PM – 8:00 PM)' },
+        { value: 'Evening (5:00 – 6:30 PM)', label: 'સાંજ (5:00 – 6:30 PM)' },
+        { value: 'Evening (6:30 – 8:00 PM)', label: 'સાંજ (6:30 – 8:00 PM)' },
+      ],
+      errors: {
+        nameRequired: 'કૃપા કરીને દર્દીનું નામ લખો (ઓછામાં ઓછા ૨ અક્ષર).',
+        mobileRequired: 'કૃપા કરીને માન્ય ૧૦ અંકનો મોબાઇલ નંબર લખો.',
+        serviceRequired: 'કૃપા કરીને પસંદગીની સેવા પસંદ કરો.',
+        dateRequired: 'કૃપા કરીને પસંદગીની તારીખ પસંદ કરો.',
+        datePast: 'વીતેલી તારીખ પસંદ કરી શકાતી નથી. આજની અથવા આવનારી તારીખ પસંદ કરો.',
+        timeRequired: 'કૃપા કરીને પસંદગીનો સમય પસંદ કરો.',
+      },
+      submitCta: 'એપોઇન્ટમેન્ટ વિનંતી મોકલો',
+      whatsappHelper: 'સંદેશ મોકલતા પહેલા તપાસવા માટે વોટ્સએપ ખૂલશે.',
+      reviewBox: {
+        title: 'તમારી વોટ્સએપ વિનંતી તૈયાર છે',
+        description:
+          'કૃપા કરીને વોટ્સએપમાં તૈયાર સંદેશ તપાસો અને અમારા ક્લિનિક ડેસ્કને મોકલવા માટે Send દબાવો.',
+        openWhatsappCta: 'વોટ્સએપ સંદેશ ખોલો',
+        messagePreviewLabel: 'સંદેશની પૂર્વદર્શન',
+      },
+      whatsappTemplate: {
+        greeting: 'નમસ્તે બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર,',
+        intro: 'હું નીચેની વિગતો સાથે એપોઇન્ટમેન્ટ માટે વિનંતી કરવા માંગુ છું:',
+        name: 'દર્દીનું નામ',
+        mobile: 'મોબાઇલ નંબર',
+        service: 'પસંદગીની સેવા',
+        date: 'પસંદગીની તારીખ',
+        time: 'પસંદગીનો સમય',
+        message: 'વધારાનો સંદેશ',
+        closing: 'કૃપા કરીને ઉપલબ્ધ સમય જણાવશો. આભાર.',
+      },
+      sidebar: {
+        hoursHeading: 'ક્લિનિક પરામર્શ સમય',
+        locationHeading: 'ક્લિનિકનું સરનામું અને કોલ',
+        howItWorksHeading: 'સરળ ૩-પગલાંની પ્રક્રિયા',
+        steps: [
+          'તમારી વિગતો ભરો અને તારીખ તથા સમય પસંદ કરો.',
+          'તમારો વોટ્સએપ સંદેશ તૈયાર કરવા "એપોઇન્ટમેન્ટ વિનંતી મોકલો" દબાવો.',
+          'વોટ્સએપમાં સંદેશ તપાસો અને Send દબાવો.',
+        ],
+      },
+    },
+
+    contactPage: {
+      backToHome: 'હોમ પર પાછા જાઓ',
+      kicker: 'સંપર્કમાં રહો',
+      headline: 'અમારો સંપર્ક કરો',
+      subtitle:
+        'કતારગામ, સુરતમાં આવેલા બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેરનો ફોન અથવા વોટ્સએપ દ્વારા સંપર્ક કરો, ક્લિનિકનો સમય જુઓ અથવા મેપ્સ પર સરનામું મેળવો.',
+      directHeading: 'ફોન અને વોટ્સએપ',
+      callLabel: 'ક્લિનિક ફોન',
+      callAction: 'કોલ કરો +91 90332 12158',
+      whatsappAction: 'વોટ્સએપ પર વાત કરો',
+      addressHeading: 'ક્લિનિકનું સરનામું અને દિશાઓ',
+      coordinatesLabel: 'લોકેશન: 21°13\'36.6"N 72°49\'27.9"E',
+      hoursHeading: 'પરામર્શ સમય',
+      formHeading: 'સામાન્ય પૂછપરછ મોકલો',
+      formSubtext:
+        'એપોઇન્ટમેન્ટ પહેલા કોઈ પ્રશ્ન હોય તો સીધો વોટ્સએપ દ્વારા ક્લિનિકને સંદેશ મોકલો.',
+      fields: {
+        nameLabel: 'તમારું નામ *',
+        namePlaceholder: 'તમારું નામ લખો',
+        mobileLabel: 'મોબાઇલ નંબર *',
+        mobilePlaceholder: 'દા.ત. 98765 43210',
+        messageLabel: 'તમારો સંદેશ *',
+        messagePlaceholder: 'તમારો પ્રશ્ન અથવા પૂછપરછ અહીં લખો',
+      },
+      errors: {
+        nameRequired: 'કૃપા કરીને તમારું નામ લખો (ઓછામાં ઓછા ૨ અક્ષર).',
+        mobileRequired: 'કૃપા કરીને માન્ય ૧૦ અંકનો મોબાઇલ નંબર લખો.',
+        messageRequired: 'કૃપા કરીને ક્લિનિક માટે ટૂંકો સંદેશ લખો.',
+      },
+      submitCta: 'વોટ્સએપ દ્વારા પૂછપરછ મોકલો',
+      reviewBox: {
+        title: 'તમારો વોટ્સએપ સંદેશ તૈયાર છે',
+        description:
+          'વોટ્સએપમાં સંદેશ તપાસો અને અમારા ક્લિનિક ડેસ્કને મોકલવા Send દબાવો.',
+        openWhatsappCta: 'વોટ્સએપ ખોલો',
+        messagePreviewLabel: 'સંદેશની પૂર્વદર્શન',
+      },
+      whatsappTemplate: {
+        greeting: 'નમસ્તે બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર,',
+        intro: 'મારે નીચે મુજબની સામાન્ય પૂછપરછ છે:',
+        name: 'નામ',
+        mobile: 'મોબાઇલ નંબર',
+        message: 'સંદેશ',
+      },
+      readyToBookHeading: 'પરામર્શ માટે સમય નક્કી કરવો છે?',
+      readyToBookCta: 'એપોઇન્ટમેન્ટ બુક કરો',
+    },
+
     footer: {
       clinicInfoHeading: 'ક્લિનિક માહિતી',
       quickLinksHeading: 'ઝડપી લિંક્સ',
@@ -594,6 +845,13 @@ export const TRANSLATIONS = {
     skipToContent: 'मुख्य सामग्री पर जाएं',
     clinicName: 'ब्राह्मणी क्लिनिक एंड स्किन केयर',
     locationTag: 'कतारगाम, सूरत',
+
+    whatsappMessages: {
+      general:
+        'नमस्ते ब्राह्मणी क्लिनिक एंड स्किन केयर, मैं अपॉइंटमेंट के बारे में पूछताछ करना चाहता/चाहती हूँ।',
+      forServiceTemplate:
+        'नमस्ते ब्राह्मणी क्लिनिक एंड स्किन केयर, मैं {service} के लिए अपॉइंटमेंट के बारे में पूछताछ करना चाहता/चाहती हूँ।',
+    },
 
     nav: {
       home: 'होम',
@@ -864,6 +1122,124 @@ export const TRANSLATIONS = {
       exploreServicesCta: 'हमारी सेवाएं देखें',
       imageAlt: 'सुबह की रोशनी में स्वच्छ स्किनकेयर बोतल, सिरेमिक डिश और लैवेंडर के फूल',
       wellnessImageAlt: 'गुलाबी क्रिस्टल और लैवेंडर के साथ शांत क्लिनिकल ड्रॉपर बोतल',
+    },
+
+    appointmentPage: {
+      backToHome: 'होम पर वापस जाएं',
+      kicker: 'व्हाट्सएप अपॉइंटमेंट पूछताछ',
+      headline: 'अपॉइंटमेंट बुक करें',
+      subtitle:
+        'बिना किसी अकाउंट या लॉगिन के एक मिनट से भी कम समय में अपॉइंटमेंट अनुरोध भेजें। आपका विवरण सीधे व्हाट्सएप में खुलेगा जहाँ आप संदेश जांचकर भेज सकते हैं।',
+      formHeading: 'रोगी का विवरण',
+      requiredNote: '* वाले सभी फ़ील्ड आवश्यक हैं',
+      fields: {
+        nameLabel: 'रोगी का नाम *',
+        namePlaceholder: 'पूरा नाम दर्ज करें',
+        mobileLabel: 'मोबाइल नंबर *',
+        mobilePlaceholder: 'उदा. 98765 43210',
+        serviceLabel: 'पसंदीदा सेवा *',
+        servicePlaceholder: 'स्वास्थ्य सेवा चुनें',
+        generalEnquiryOption: 'सामान्य परामर्श / निश्चित नहीं',
+        dateLabel: 'पसंदीदा तारीख *',
+        timeLabel: 'पसंदीदा समय *',
+        timePlaceholder: 'सुबह या शाम का समय चुनें',
+        messageLabel: 'अतिरिक्त संदेश (वैकल्पिक)',
+        messagePlaceholder: 'अपनी समस्या या अनुरोध संक्षेप में लिखें (वैकल्पिक)',
+      },
+      timeOptions: [
+        { value: 'Morning (10:00 AM – 1:00 PM)', label: 'सुबह (10:00 AM – 1:00 PM)' },
+        { value: 'Morning (10:00 – 11:30 AM)', label: 'सुबह (10:00 – 11:30 AM)' },
+        { value: 'Morning (11:30 AM – 1:00 PM)', label: 'सुबह (11:30 AM – 1:00 PM)' },
+        { value: 'Evening (5:00 PM – 8:00 PM)', label: 'शाम (5:00 PM – 8:00 PM)' },
+        { value: 'Evening (5:00 – 6:30 PM)', label: 'शाम (5:00 – 6:30 PM)' },
+        { value: 'Evening (6:30 – 8:00 PM)', label: 'शाम (6:30 – 8:00 PM)' },
+      ],
+      errors: {
+        nameRequired: 'कृपया रोगी का नाम दर्ज करें (कम से कम 2 अक्षर)।',
+        mobileRequired: 'कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।',
+        serviceRequired: 'कृपया पसंदीदा सेवा चुनें।',
+        dateRequired: 'कृपया पसंदीदा तारीख चुनें।',
+        datePast: 'बीती हुई तारीख नहीं चुनी जा सकती। कृपया आज या आने वाली तारीख चुनें।',
+        timeRequired: 'कृपया पसंदीदा क्लिनिक समय चुनें।',
+      },
+      submitCta: 'अपॉइंटमेंट अनुरोध भेजें',
+      whatsappHelper: 'भेजने से पहले संदेश जांचने के लिए व्हाट्सएप खुलेगा।',
+      reviewBox: {
+        title: 'आपका व्हाट्सएप संदेश तैयार है',
+        description:
+          'कृपया व्हाट्सएप में पहले से भरा संदेश जांचें और हमारे क्लिनिक को भेजने के लिए Send दबाएं।',
+        openWhatsappCta: 'व्हाट्सएप संदेश खोलें',
+        messagePreviewLabel: 'संदेश पूर्वावलोकन',
+      },
+      whatsappTemplate: {
+        greeting: 'नमस्ते ब्राह्मणी क्लिनिक एंड स्किन केयर,',
+        intro: 'मैं निम्नलिखित विवरण के साथ अपॉइंटमेंट का अनुरोध करना चाहता/चाहती हूँ:',
+        name: 'रोगी का नाम',
+        mobile: 'मोबाइल नंबर',
+        service: 'पसंदीदा सेवा',
+        date: 'पसंदीदा तारीख',
+        time: 'पसंदीदा समय',
+        message: 'अतिरिक्त संदेश',
+        closing: 'कृपया उपलब्ध समय की जानकारी दें। धन्यवाद।',
+      },
+      sidebar: {
+        hoursHeading: 'क्लिनिक परामर्श समय',
+        locationHeading: 'क्लिनिक का पता और कॉल',
+        howItWorksHeading: 'सरल 3-चरण प्रक्रिया',
+        steps: [
+          'अपना विवरण भरें और पसंदीदा तारीख व समय चुनें।',
+          'व्हाट्सएप संदेश तैयार करने के लिए "अपॉइंटमेंट अनुरोध भेजें" पर क्लिक करें।',
+          'व्हाट्सएप में संदेश की जांच करें और Send दबाएं।',
+        ],
+      },
+    },
+
+    contactPage: {
+      backToHome: 'होम पर वापस जाएं',
+      kicker: 'संपर्क करें',
+      headline: 'हमसे संपर्क करें',
+      subtitle:
+        'कतारगाम, सूरत स्थित ब्राह्मणी क्लिनिक एंड स्किन केयर से फोन या व्हाट्सएप पर संपर्क करें, क्लिनिक का समय देखें या मैप्स पर दिशा-निर्देश प्राप्त करें।',
+      directHeading: 'फोन और व्हाट्सएप',
+      callLabel: 'क्लिनिक फोन',
+      callAction: 'कॉल करें +91 90332 12158',
+      whatsappAction: 'व्हाट्सएप पर बात करें',
+      addressHeading: 'क्लिनिक का पता और दिशा-निर्देश',
+      coordinatesLabel: 'लोकेशन: 21°13\'36.6"N 72°49\'27.9"E',
+      hoursHeading: 'परामर्श समय',
+      formHeading: 'सामान्य पूछताछ भेजें',
+      formSubtext:
+        'अपॉइंटमेंट से पहले कोई प्रश्न हो तो सीधे व्हाट्सएप पर हमारे क्लिनिक को संदेश भेजें।',
+      fields: {
+        nameLabel: 'आपका नाम *',
+        namePlaceholder: 'अपना नाम दर्ज करें',
+        mobileLabel: 'मोबाइल नंबर *',
+        mobilePlaceholder: 'उदा. 98765 43210',
+        messageLabel: 'आपका संदेश *',
+        messagePlaceholder: 'अपना प्रश्न या संदेश यहाँ लिखें',
+      },
+      errors: {
+        nameRequired: 'कृपया अपना नाम दर्ज करें (कम से कम 2 अक्षर)।',
+        mobileRequired: 'कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।',
+        messageRequired: 'कृपया क्लिनिक के लिए संक्षिप्त संदेश लिखें।',
+      },
+      submitCta: 'व्हाट्सएप पर पूछताछ भेजें',
+      reviewBox: {
+        title: 'आपका व्हाट्सएप संदेश तैयार है',
+        description:
+          'कृपया व्हाट्सएप में संदेश जांचें और हमारे क्लिनिक डेस्क को भेजने के लिए Send दबाएं।',
+        openWhatsappCta: 'व्हाट्सएप खोलें',
+        messagePreviewLabel: 'संदेश पूर्वावलोकन',
+      },
+      whatsappTemplate: {
+        greeting: 'नमस्ते ब्राह्मणी क्लिनिक एंड स्किन केयर,',
+        intro: 'मेरा एक सामान्य प्रश्न है:',
+        name: 'नाम',
+        mobile: 'मोबाइल नंबर',
+        message: 'संदेश',
+      },
+      readyToBookHeading: 'परामर्श का समय बुक करना चाहते हैं?',
+      readyToBookCta: 'अपॉइंटमेंट बुक करें',
     },
 
     footer: {

@@ -12,6 +12,8 @@ export function Header({
   onNavigateHome,
   onNavigateServices,
   onNavigateAbout,
+  onNavigateAppointment,
+  onNavigateContact,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -40,7 +42,7 @@ export function Header({
   const navItems = [
     {
       id: 'home',
-      href: `#${CLINIC_CONFIG.sectionIds.home}`,
+      href: '/',
       label: copy.nav.home,
       isActive: currentPage === 'home',
       onClick: (e) => {
@@ -51,7 +53,7 @@ export function Header({
     },
     {
       id: 'services',
-      href: '#/services',
+      href: '/services',
       label: copy.nav.services,
       isActive: currentPage === 'services',
       onClick: (e) => {
@@ -62,7 +64,7 @@ export function Header({
     },
     {
       id: 'about',
-      href: '#/about',
+      href: '/about',
       label: copy.nav.about,
       isActive: currentPage === 'about',
       onClick: (e) => {
@@ -73,13 +75,13 @@ export function Header({
     },
     {
       id: 'contact',
-      href: `#${CLINIC_CONFIG.sectionIds.contact}`,
+      href: '/contact',
       label: copy.nav.contact,
-      isActive: false,
+      isActive: currentPage === 'contact',
       onClick: (e) => {
         e.preventDefault()
         setMobileMenuOpen(false)
-        onNavigateHome(CLINIC_CONFIG.sectionIds.contact)
+        onNavigateContact()
       },
     },
   ]
@@ -100,7 +102,7 @@ export function Header({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 sm:h-18 items-center justify-between gap-3">
           <a
-            href={`#${CLINIC_CONFIG.sectionIds.home}`}
+            href="/"
             onClick={(e) => {
               e.preventDefault()
               setMobileMenuOpen(false)
@@ -165,12 +167,17 @@ export function Header({
             </div>
 
             <a
-              href={`#${CLINIC_CONFIG.sectionIds.appointment}`}
+              href="/appointment"
+              aria-current={currentPage === 'appointment' ? 'page' : undefined}
               onClick={(e) => {
                 e.preventDefault()
-                onNavigateHome(CLINIC_CONFIG.sectionIds.appointment)
+                onNavigateAppointment()
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-primary-purple-deep px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap shadow-sm transition-colors hover:bg-deep-plum"
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap shadow-sm transition-colors ${
+                currentPage === 'appointment'
+                  ? 'bg-deep-plum ring-2 ring-accent-pink/50'
+                  : 'bg-primary-purple-deep hover:bg-deep-plum'
+              }`}
             >
               <CalendarCheck className="size-4 shrink-0" aria-hidden="true" />
               <span>{copy.nav.bookAppointment}</span>
@@ -257,13 +264,18 @@ export function Header({
               </nav>
 
               <a
-                href={`#${CLINIC_CONFIG.sectionIds.appointment}`}
+                href="/appointment"
+                aria-current={currentPage === 'appointment' ? 'page' : undefined}
                 onClick={(e) => {
                   e.preventDefault()
                   setMobileMenuOpen(false)
-                  onNavigateHome(CLINIC_CONFIG.sectionIds.appointment)
+                  onNavigateAppointment()
                 }}
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary-purple-deep px-5 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-deep-plum"
+                className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold text-white shadow-sm transition-colors ${
+                  currentPage === 'appointment'
+                    ? 'bg-deep-plum'
+                    : 'bg-primary-purple-deep hover:bg-deep-plum'
+                }`}
               >
                 <CalendarCheck className="size-5" aria-hidden="true" />
                 <span>{copy.nav.bookAppointment}</span>

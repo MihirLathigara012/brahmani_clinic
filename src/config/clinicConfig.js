@@ -56,7 +56,7 @@ export const CLINIC_CONFIG = {
     specialties: 'specialties',
     doctor: 'doctor',
     values: 'values',
-    appointment: 'appointment',
+    appointmentBanner: 'book-cta',
     contact: 'contact',
   },
 }
@@ -70,13 +70,30 @@ export function getPhoneHref() {
 }
 
 /**
- * Returns a pre-filled WhatsApp chat URI built from the configured WhatsApp number.
+ * Builds a WhatsApp chat URI targeting the clinic number with the given message.
+ * @param {string} message
+ */
+export function buildWhatsAppUrl(message) {
+  const digits = CLINIC_CONFIG.contact.whatsappDigits.replace(/\D/g, '')
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`
+}
+
+/**
+ * Returns a pre-filled WhatsApp chat URI built from the active language copy.
+ * @param {object} [copy] Active language translation object.
  * @param {string} [serviceTitle] Optional service context chosen by the visitor.
  */
-export function getWhatsAppHref(serviceTitle) {
-  const digits = CLINIC_CONFIG.contact.whatsappDigits.replace(/\D/g, '')
-  const baseMessage = serviceTitle
-    ? `Hello ${CLINIC_CONFIG.clinicName}, I would like to enquire about an appointment for ${serviceTitle}.`
-    : `Hello ${CLINIC_CONFIG.clinicName}, I would like to enquire about an appointment.`
-  return `https://wa.me/${digits}?text=${encodeURIComponent(baseMessage)}`
+export function getWhatsAppHref(copy, serviceTitle) {
+  const msgConfig = copy?.whatsappMessages
+  let baseMessage
+  if (serviceTitle) {
+    baseMessage = msgConfig?.forServiceTemplate
+      ? msgConfig.forServiceTemplate.replace('{service}', serviceTitle)
+      : `Hello ${CLINIC_CONFIG.clinicName}, I would like to enquire about an appointment for ${serviceTitle}.`
+  } else {
+    baseMessage =
+      msgConfig?.general ||
+      `Hello ${CLINIC_CONFIG.clinicName}, I would like to enquire about an appointment.`
+  }
+  return buildWhatsAppUrl(baseMessage)
 }

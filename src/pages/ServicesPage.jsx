@@ -7,7 +7,7 @@ import {
   Moon,
   Sun,
 } from 'lucide-react'
-import { CLINIC_CONFIG, getWhatsAppHref } from '../config/clinicConfig'
+import { getWhatsAppHref } from '../config/clinicConfig'
 import { SERVICE_MEDIA } from '../data/serviceMedia'
 import { ClinicIcon } from '../components/ClinicIcon'
 import { MotionReveal } from '../components/MotionSection'
@@ -212,7 +212,7 @@ export function ServicesPage({
                       </button>
 
                       <a
-                        href={getWhatsAppHref(service.title)}
+                        href={getWhatsAppHref(copy, service.title)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-lavender-border bg-white px-6 py-2.5 text-sm font-semibold text-deep-plum transition-colors hover:bg-light-lavender/65 hover:border-primary-purple/45"
@@ -253,9 +253,7 @@ export function ServicesPage({
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                     <button
                       type="button"
-                      onClick={() =>
-                        onNavigateHome(CLINIC_CONFIG.sectionIds.appointment)
-                      }
+                      onClick={() => onBookService()}
                       className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-primary-purple-deep px-7 py-3 text-sm sm:text-base font-semibold text-white shadow-sm transition-colors hover:bg-deep-plum cursor-pointer"
                     >
                       <CalendarCheck className="size-4.5 shrink-0" aria-hidden="true" />
@@ -263,7 +261,7 @@ export function ServicesPage({
                     </button>
 
                     <a
-                      href={getWhatsAppHref()}
+                      href={getWhatsAppHref(copy)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-lavender-border bg-white px-7 py-3 text-sm sm:text-base font-semibold text-deep-plum transition-colors hover:bg-light-lavender/70"
