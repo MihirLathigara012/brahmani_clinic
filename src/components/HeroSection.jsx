@@ -4,7 +4,7 @@ import heroRoomVisual from '../assets/about-clinic-visual.jpg'
 import { CLINIC_CONFIG } from '../config/clinicConfig'
 import { MotionReveal } from './MotionSection'
 
-export function HeroSection({ copy }) {
+export function HeroSection({ copy, onBookAppointment, onContactUs }) {
   const prefersReducedMotion = useReducedMotion()
 
   return (
@@ -41,7 +41,11 @@ export function HeroSection({ copy }) {
             <MotionReveal immediate delay={0.14} y={10}>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
                 <a
-                  href={`#${CLINIC_CONFIG.sectionIds.appointment}`}
+                  href="/appointment"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onBookAppointment()
+                  }}
                   className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-primary-purple-deep px-7 py-3 text-sm sm:text-base font-semibold text-white shadow-sm transition-colors hover:bg-deep-plum"
                 >
                   <CalendarCheck className="size-4.5 shrink-0" aria-hidden="true" />
@@ -49,7 +53,11 @@ export function HeroSection({ copy }) {
                 </a>
 
                 <a
-                  href={`#${CLINIC_CONFIG.sectionIds.contact}`}
+                  href="/contact"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onContactUs()
+                  }}
                   className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full border border-lavender-border bg-white px-7 py-3 text-sm sm:text-base font-semibold text-deep-plum shadow-2xs transition-colors hover:bg-light-lavender/70 hover:border-primary-purple/45"
                 >
                   <Phone
