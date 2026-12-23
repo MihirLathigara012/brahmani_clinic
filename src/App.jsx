@@ -305,6 +305,8 @@ export function App() {
           {currentPage === 'services' ? (
             <ServicesPage
               copy={copy}
+              language={language}
+              englishClinicName={TRANSLATIONS.en.clinicName}
               onNavigateHome={navigateHome}
               onBookService={(serviceId) => navigateAppointment(serviceId || null)}
             />

@@ -1,5 +1,5 @@
 export function ClinicLogo({
-  clinicName = 'Brahmani Clinic & Skin Care',
+  clinicName = 'Brahmani Skin & Gynec Care Clinic',
   variant = 'default',
   showSubtitle = false,
   subtitle = '',

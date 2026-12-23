@@ -9,7 +9,7 @@
 const CLINIC_COORDS = '21.226833,72.824417'
 
 export const CLINIC_CONFIG = {
-  clinicName: 'Brahmani Clinic & Skin Care',
+  clinicName: 'Brahmani Skin & Gynec Care Clinic',
 
   doctor: {
     name: 'Dr. Jayshree P. Kakadiya',
@@ -25,7 +25,7 @@ export const CLINIC_CONFIG = {
 
   maps: {
     googleMapsHref: `https://www.google.com/maps/search/?api=1&query=${CLINIC_COORDS}`,
-    appleMapsHref: `https://maps.apple.com/?ll=${CLINIC_COORDS}&q=${encodeURIComponent('Brahmani Clinic & Skin Care')}`,
+    appleMapsHref: `https://maps.apple.com/?ll=${CLINIC_COORDS}&q=${encodeURIComponent('Brahmani Skin & Gynec Care Clinic')}`,
   },
 
   contact: {

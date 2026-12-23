@@ -14,6 +14,8 @@ import { MotionReveal } from '../components/MotionSection'
 
 export function ServicesPage({
   copy,
+  language,
+  englishClinicName,
   onNavigateHome,
   onBookService,
 }) {
@@ -60,6 +62,11 @@ export function ServicesPage({
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-deep-plum leading-[1.12]">
               {copy.servicesPage.headline}
             </h1>
+            {language !== 'en' && (
+              <p className="mt-2 text-sm sm:text-base font-semibold text-primary-purple-deep">
+                {englishClinicName}
+              </p>
+            )}
             <p className="mt-4 text-base sm:text-lg text-plum-muted leading-relaxed max-w-2xl">
               {copy.servicesPage.subtitle}
             </p>
@@ -94,7 +101,7 @@ export function ServicesPage({
         </div>
       </section>
 
-      {/* Detailed 6-Service Alternating Showcase */}
+      {/* Detailed 5-Service Alternating Showcase */}
       <div>
         {copy.services.items.map((service, index) => {
           const isEven = index % 2 === 0

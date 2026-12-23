@@ -1,6 +1,5 @@
 import {
   Award,
-  Baby,
   Flower2,
   HandHeart,
   HeartHandshake,
@@ -17,7 +16,6 @@ const ICON_MAP = {
   flower: Flower2,
   'heart-handshake': HeartHandshake,
   stethoscope: Stethoscope,
-  baby: Baby,
   'shield-check': ShieldCheck,
   award: Award,
   'hand-heart': HandHeart,

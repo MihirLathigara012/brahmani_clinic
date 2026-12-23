@@ -1,14 +1,14 @@
 export const TRANSLATIONS = {
   en: {
     skipToContent: 'Skip to main content',
-    clinicName: 'Brahmani Clinic & Skin Care',
+    clinicName: 'Brahmani Skin & Gynec Care Clinic',
     locationTag: 'Katargam, Surat',
 
     whatsappMessages: {
       general:
-        'Hello Brahmani Clinic & Skin Care, I would like to enquire about an appointment.',
+        'Hello Brahmani Skin & Gynec Care Clinic, I would like to enquire about an appointment.',
       forServiceTemplate:
-        'Hello Brahmani Clinic & Skin Care, I would like to enquire about an appointment for {service}.',
+        'Hello Brahmani Skin & Gynec Care Clinic, I would like to enquire about an appointment for {service}.',
     },
 
     nav: {
@@ -29,12 +29,12 @@ export const TRANSLATIONS = {
       bookCta: 'Book Appointment',
       contactCta: 'Contact Us',
       imageAlt:
-        'Serene sunlit private medical consultation room at Brahmani Clinic & Skin Care in soft pink, lavender, and white tones',
+        'Serene sunlit private medical consultation room at Brahmani Skin & Gynec Care Clinic in soft pink, lavender, and white tones',
     },
 
     welcome: {
-      heading: 'Welcome to Brahmani Clinic',
-      body: 'Located in Katargam, Surat, Brahmani Clinic & Skin Care provides attentive skin care, hair care, and family healthcare in a peaceful, welcoming environment. Every consultation begins with listening patiently and offering personalised, compassionate medical guidance focused on your comfort and lasting wellbeing.',
+      heading: 'Welcome to Brahmani Skin & Gynec Care Clinic',
+      body: 'Located in Katargam, Surat, Brahmani Skin & Gynec Care Clinic provides attentive skin care, hair care, and family healthcare in a peaceful, welcoming environment. Every consultation begins with listening patiently and offering personalised, compassionate medical guidance focused on your comfort and lasting wellbeing.',
     },
 
     specialties: {
@@ -110,7 +110,7 @@ export const TRANSLATIONS = {
       kicker: 'Comprehensive Care',
       heading: 'Our Healthcare Services',
       subtitle:
-        'Personalised consultations and attentive care across dermatological, hair, women’s, child, and general health needs.',
+        'Personalised consultations and attentive care across dermatological, hair, women’s, and general health needs.',
       exploreMore: 'Explore More',
       items: [
         {
@@ -198,23 +198,6 @@ export const TRANSLATIONS = {
           imageAlt:
             'Modern white and silver clinical aesthetic laser handpiece on a pale lavender tray with white protective eyewear and a blush cotton towel',
         },
-        {
-          id: 'child-healthcare',
-          icon: 'baby',
-          categoryTag: 'Pediatric Care',
-          title: 'Child Healthcare',
-          description:
-            "Caring healthcare support for children's health and wellbeing.",
-          overview:
-            'Children respond best to calm, reassuring visits. We take extra care to make young patients and parents feel relaxed while addressing everyday childhood health concerns thoughtfully.',
-          highlights: [
-            'Gentle, child-friendly examination approach',
-            'Support for seasonal health, nutrition, and skin sensitivity',
-            'Clear guidance so parents feel confident at home',
-          ],
-          imageAlt:
-            'Soft pink medical stethoscope beside a pale lavender knitted bunny and folded blush cotton blanket on a sunlit pediatric table',
-        },
       ],
     },
 
@@ -223,7 +206,7 @@ export const TRANSLATIONS = {
       kicker: 'Comprehensive Clinical Services',
       headline: 'Our Healthcare Services',
       subtitle:
-        'Explore personalised skin care, hair care, women’s, general, laser, and child healthcare consultations offered in a calm setting in Katargam, Surat.',
+        'Explore personalised skin care, hair care, women’s, general, and laser healthcare consultations offered in a calm setting in Katargam, Surat.',
       jumpLabel: 'Explore by service',
       consultationHeading: 'What a consultation covers',
       bookServiceCta: 'Book Appointment',
@@ -241,11 +224,11 @@ export const TRANSLATIONS = {
       kicker: 'About Our Clinic',
       headline: 'Compassionate Care in Katargam, Surat',
       subtitle:
-        'Brahmani Clinic & Skin Care brings together personalised dermatological care, holistic homeopathic medicine, and family health guidance in a calm, trustworthy setting.',
+        'Brahmani Skin & Gynec Care Clinic brings together personalised dermatological care, holistic homeopathic medicine, and family health guidance in a calm, trustworthy setting.',
       storyHeading: 'Our Approach to Patient Care',
       storyParagraphs: [
-        'Founded to serve families in and around Katargam, Surat, Brahmani Clinic & Skin Care focuses on unhurried, respectful medical consultations. Rather than rushing through appointments, we take time to understand each patient’s symptoms, lifestyle, and comfort.',
-        'Whether you visit us for skin concerns, hair wellness, women’s healthcare, child care, or everyday health guidance, our priority remains clear communication, honest medical advice, and steady follow-up support.',
+        'Founded to serve families in and around Katargam, Surat, Brahmani Skin & Gynec Care Clinic focuses on unhurried, respectful medical consultations. Rather than rushing through appointments, we take time to understand each patient’s symptoms, lifestyle, and comfort.',
+        'Whether you visit us for skin concerns, hair wellness, women’s healthcare, or everyday health guidance, our priority remains clear communication, honest medical advice, and steady follow-up support.',
       ],
       doctorHeading: 'Dr. Jayshree P. Kakadiya',
       doctorBio:
@@ -338,7 +321,7 @@ export const TRANSLATIONS = {
         messagePreviewLabel: 'Message preview',
       },
       whatsappTemplate: {
-        greeting: 'Hello Brahmani Clinic & Skin Care,',
+        greeting: 'Hello Brahmani Skin & Gynec Care Clinic,',
         intro: 'I would like to request an appointment with the following details:',
         name: 'Patient Name',
         mobile: 'Mobile Number',
@@ -365,7 +348,7 @@ export const TRANSLATIONS = {
       kicker: 'Get in Touch',
       headline: 'Contact Us',
       subtitle:
-        'Reach out to Brahmani Clinic & Skin Care in Katargam, Surat by phone or WhatsApp, view our morning and evening clinic hours, or get directions to our clinic.',
+        'Reach out to Brahmani Skin & Gynec Care Clinic in Katargam, Surat by phone or WhatsApp, view our morning and evening clinic hours, or get directions to our clinic.',
       directHeading: 'Phone & WhatsApp',
       callLabel: 'Clinic Phone',
       callAction: 'Call +91 90332 12158',
@@ -398,7 +381,7 @@ export const TRANSLATIONS = {
         messagePreviewLabel: 'Message preview',
       },
       whatsappTemplate: {
-        greeting: 'Hello Brahmani Clinic & Skin Care,',
+        greeting: 'Hello Brahmani Skin & Gynec Care Clinic,',
         intro: 'I have a general enquiry:',
         name: 'Name',
         mobile: 'Mobile Number',
@@ -426,14 +409,14 @@ export const TRANSLATIONS = {
 
   gu: {
     skipToContent: 'મુખ્ય સામગ્રી પર જાઓ',
-    clinicName: 'બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર',
+    clinicName: 'બ્રાહ્મણી સ્કિન એન્ડ ગાયનેક કેર ક્લિનિક',
     locationTag: 'કતારગામ, સુરત',
 
     whatsappMessages: {
       general:
-        'નમસ્તે બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર, હું એપોઇન્ટમેન્ટ વિશે પૂછપરછ કરવા માંગુ છું.',
+        'નમસ્તે બ્રાહ્મણી સ્કિન એન્ડ ગાયનેક કેર ક્લિનિક, હું એપોઇન્ટમેન્ટ વિશે પૂછપરછ કરવા માંગુ છું.',
       forServiceTemplate:
-        'નમસ્તે બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર, હું {service} માટે એપોઇન્ટમેન્ટ વિશે પૂછપરછ કરવા માંગુ છું.',
+        'નમસ્તે બ્રાહ્મણી સ્કિન એન્ડ ગાયનેક કેર ક્લિનિક, હું {service} માટે એપોઇન્ટમેન્ટ વિશે પૂછપરછ કરવા માંગુ છું.',
     },
 
     nav: {
@@ -454,12 +437,12 @@ export const TRANSLATIONS = {
       bookCta: 'એપોઇન્ટમેન્ટ બુક કરો',
       contactCta: 'સંપર્ક કરો',
       imageAlt:
-        'બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેરનો શાંત, સૂર્યપ્રકાશિત ગુલાબી અને લવંડર રંગનો ક્લિનિક કન્સલ્ટેશન રૂમ',
+        'બ્રાહ્મણી સ્કિન એન્ડ ગાયનેક કેર ક્લિનિકનો શાંત, સૂર્યપ્રકાશિત ગુલાબી અને લવંડર રંગનો ક્લિનિક કન્સલ્ટેશન રૂમ',
     },
 
     welcome: {
-      heading: 'બ્રાહ્મણી ક્લિનિકમાં આપનું સ્વાગત છે',
-      body: 'કતારગામ, સુરતમાં આવેલું બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર શાંત અને આવકારદાયક વાતાવરણમાં ત્વચા, વાળ અને પરિવારના આરોગ્ય માટે કાળજીપૂર્વક તબીબી સેવા પ્રદાન કરે છે. દરેક મુલાકાતમાં તમારી વાત ધ્યાનથી સાંભળીને વ્યક્તિગત અને સહાનુભૂતિપૂર્ણ માર્ગદર્શન આપવામાં આવે છે.',
+      heading: 'બ્રાહ્મણી સ્કિન એન્ડ ગાયનેક કેર ક્લિનિકમાં આપનું સ્વાગત છે',
+      body: 'કતારગામ, સુરતમાં આવેલું બ્રાહ્મણી સ્કિન એન્ડ ગાયનેક કેર ક્લિનિક શાંત અને આવકારદાયક વાતાવરણમાં ત્વચા, વાળ અને પરિવારના આરોગ્ય માટે કાળજીપૂર્વક તબીબી સેવા પ્રદાન કરે છે. દરેક મુલાકાતમાં તમારી વાત ધ્યાનથી સાંભળીને વ્યક્તિગત અને સહાનુભૂતિપૂર્ણ માર્ગદર્શન આપવામાં આવે છે.',
     },
 
     specialties: {
@@ -534,7 +517,7 @@ export const TRANSLATIONS = {
       kicker: 'સંપૂર્ણ સંભાળ',
       heading: 'અમારી આરોગ્ય સેવાઓ',
       subtitle:
-        'ત્વચા, વાળ, મહિલાઓ, બાળકો અને સામાન્ય આરોગ્ય માટે વ્યક્તિગત પરામર્શ અને કાળજીપૂર્વક સારવાર.',
+        'ત્વચા, વાળ, મહિલાઓ અને સામાન્ય આરોગ્ય માટે વ્યક્તિગત પરામર્શ અને કાળજીપૂર્વક સારવાર.',
       exploreMore: 'વધુ જાણો',
       items: [
         {
@@ -575,7 +558,7 @@ export const TRANSLATIONS = {
           id: 'womens-healthcare',
           icon: 'heart-handshake',
           categoryTag: 'મહિલા સુખાકારી',
-          title: 'મહિલા આરોગ્ય સંભાળ',
+          title: "મહિલા આરોગ્ય સંભાળ (Women's Healthcare)",
           description:
             'મહિલાઓ માટે વ્યક્તિગત આરોગ્ય અને સુખાકારી માટેનું માર્ગદર્શન.',
           overview:
@@ -592,7 +575,7 @@ export const TRANSLATIONS = {
           id: 'general-healthcare',
           icon: 'stethoscope',
           categoryTag: 'પરિવાર આરોગ્ય',
-          title: 'સામાન્ય આરોગ્ય સેવા',
+          title: 'સામાન્ય આરોગ્ય સેવા (General Healthcare)',
           description:
             'સામાન્ય આરોગ્ય માટે તબીબી પરામર્શ અને આરોગ્ય સહાય.',
           overview:
@@ -609,7 +592,7 @@ export const TRANSLATIONS = {
           id: 'laser-hair-removal',
           icon: 'zap',
           categoryTag: 'આધુનિક સારવાર',
-          title: 'લેસર હેર રિમૂવલ',
+          title: 'લેસર હેર રિમૂવલ (Laser Hair Removal)',
           description:
             'દર્દીની સુવિધા અને કાળજીને ધ્યાનમાં રાખીને આધુનિક લેસર હેર રિમૂવલ સેવાઓ.',
           overview:
@@ -622,23 +605,6 @@ export const TRANSLATIONS = {
           imageAlt:
             'લવંડર ટ્રે પર સફેદ અને સિલ્વર લેસર હેન્ડપીસ, સેફ્ટી ચશ્મા અને ગુલાબી ટુવાલ',
         },
-        {
-          id: 'child-healthcare',
-          icon: 'baby',
-          categoryTag: 'બાળ આરોગ્ય',
-          title: 'બાળ આરોગ્ય સંભાળ',
-          description:
-            'બાળકોના સ્વાસ્થ્ય અને સુખાકારી માટે સંવેદનશીલ આરોગ્ય સંભાળ.',
-          overview:
-            'બાળકો માટે શાંત અને પ્રેમાળ વાતાવરણ ખૂબ જ જરૂરી છે. અમે બાળકો અને માતા-પિતા બંને નિરાંતે અનુભવે તે રીતે સંવેદનશીલ સંભાળ આપીએ છીએ.',
-          highlights: [
-            'બાળકોને અનુકૂળ શાંત અને હળવી તપાસ પદ્ધતિ',
-            'મોસમી સ્વાસ્થ્ય, પોષણ અને સંવેદનશીલ ત્વચા માટે સહાય',
-            'ઘરે સંભાળ માટે માતા-પિતાને સ્પષ્ટ માર્ગદર્શન',
-          ],
-          imageAlt:
-            'બાળ આરોગ્ય ટેબલ પર ગુલાબી સ્ટેથોસ્કોપ, લવંડર ઊનનું રમકડું અને ગુલાબી કોટન ધાબળો',
-        },
       ],
     },
 
@@ -647,7 +613,7 @@ export const TRANSLATIONS = {
       kicker: 'વિગતવાર આરોગ્ય સેવાઓ',
       headline: 'અમારી આરોગ્ય સેવાઓ',
       subtitle:
-        'કતારગામ, સુરતમાં શાંત અને દર્દી-કેન્દ્રિત વાતાવરણમાં ત્વચા, વાળ, મહિલા, સામાન્ય, લેસર અને બાળ આરોગ્ય સેવાઓ વિશે વિગતવાર જાણો.',
+        'કતારગામ, સુરતમાં શાંત અને દર્દી-કેન્દ્રિત વાતાવરણમાં ત્વચા, વાળ, મહિલા, સામાન્ય અને લેસર આરોગ્ય સેવાઓ વિશે વિગતવાર જાણો.',
       jumpLabel: 'સેવા પસંદ કરો',
       consultationHeading: 'પરામર્શમાં શું સામેલ છે',
       bookServiceCta: 'એપોઇન્ટમેન્ટ બુક કરો',
@@ -665,11 +631,11 @@ export const TRANSLATIONS = {
       kicker: 'અમારા ક્લિનિક વિશે',
       headline: 'કતારગામ, સુરતમાં સહાનુભૂતિપૂર્ણ આરોગ્ય સેવા',
       subtitle:
-        'બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર વ્યક્તિગત ત્વચા સંભાળ, હોમિયોપેથિક ચિકિત્સા અને પરિવારના આરોગ્ય માટે વિશ્વસનીય માર્ગદર્શન પૂરું પાડે છે.',
+        'બ્રાહ્મણી સ્કિન એન્ડ ગાયનેક કેર ક્લિનિક વ્યક્તિગત ત્વચા સંભાળ, હોમિયોપેથિક ચિકિત્સા અને પરિવારના આરોગ્ય માટે વિશ્વસનીય માર્ગદર્શન પૂરું પાડે છે.',
       storyHeading: 'દર્દી સંભાળ પ્રત્યે અમારો અભિગમ',
       storyParagraphs: [
-        'કતારગામ, સુરત અને આસપાસના પરિવારો માટે સ્થાપિત બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર ઉતાવળ વગરની, આદરપૂર્ણ તબીબી તપાસ પર ધ્યાન કેન્દ્રિત કરે છે. અમે દરેક દર્દીના લક્ષણો, દિનચર્યા અને આરામને સમજીને સારવાર સૂચવીએ છીએ.',
-        'ત્વચા, વાળ, મહિલા આરોગ્ય, બાળ આરોગ્ય કે સામાન્ય તબીબી સલાહ — દરેક મુલાકાતમાં સ્પષ્ટ સંવાદ, પ્રામાણિક માર્ગદર્શન અને સતત ફોલો-અપ અમારી પ્રાથમિકતા છે.',
+        'કતારગામ, સુરત અને આસપાસના પરિવારો માટે સ્થાપિત બ્રાહ્મણી સ્કિન એન્ડ ગાયનેક કેર ક્લિનિક ઉતાવળ વગરની, આદરપૂર્ણ તબીબી તપાસ પર ધ્યાન કેન્દ્રિત કરે છે. અમે દરેક દર્દીના લક્ષણો, દિનચર્યા અને આરામને સમજીને સારવાર સૂચવીએ છીએ.',
+        'ત્વચા, વાળ, મહિલા આરોગ્ય કે સામાન્ય તબીબી સલાહ — દરેક મુલાકાતમાં સ્પષ્ટ સંવાદ, પ્રામાણિક માર્ગદર્શન અને સતત ફોલો-અપ અમારી પ્રાથમિકતા છે.',
       ],
       doctorHeading: 'ડૉ. જયશ્રી પી. કાકડિયા',
       doctorBio:
@@ -755,7 +721,7 @@ export const TRANSLATIONS = {
         messagePreviewLabel: 'સંદેશની પૂર્વદર્શન',
       },
       whatsappTemplate: {
-        greeting: 'નમસ્તે બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર,',
+        greeting: 'નમસ્તે બ્રાહ્મણી સ્કિન એન્ડ ગાયનેક કેર ક્લિનિક,',
         intro: 'હું નીચેની વિગતો સાથે એપોઇન્ટમેન્ટ માટે વિનંતી કરવા માંગુ છું:',
         name: 'દર્દીનું નામ',
         mobile: 'મોબાઇલ નંબર',
@@ -782,7 +748,7 @@ export const TRANSLATIONS = {
       kicker: 'સંપર્કમાં રહો',
       headline: 'અમારો સંપર્ક કરો',
       subtitle:
-        'કતારગામ, સુરતમાં આવેલા બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેરનો ફોન અથવા વોટ્સએપ દ્વારા સંપર્ક કરો, ક્લિનિકનો સમય જુઓ અથવા મેપ્સ પર સરનામું મેળવો.',
+        'કતારગામ, સુરતમાં આવેલા બ્રાહ્મણી સ્કિન એન્ડ ગાયનેક કેર ક્લિનિકનો ફોન અથવા વોટ્સએપ દ્વારા સંપર્ક કરો, ક્લિનિકનો સમય જુઓ અથવા મેપ્સ પર સરનામું મેળવો.',
       directHeading: 'ફોન અને વોટ્સએપ',
       callLabel: 'ક્લિનિક ફોન',
       callAction: 'કોલ કરો +91 90332 12158',
@@ -815,7 +781,7 @@ export const TRANSLATIONS = {
         messagePreviewLabel: 'સંદેશની પૂર્વદર્શન',
       },
       whatsappTemplate: {
-        greeting: 'નમસ્તે બ્રાહ્મણી ક્લિનિક એન્ડ સ્કિન કેર,',
+        greeting: 'નમસ્તે બ્રાહ્મણી સ્કિન એન્ડ ગાયનેક કેર ક્લિનિક,',
         intro: 'મારે નીચે મુજબની સામાન્ય પૂછપરછ છે:',
         name: 'નામ',
         mobile: 'મોબાઇલ નંબર',
@@ -843,14 +809,14 @@ export const TRANSLATIONS = {
 
   hi: {
     skipToContent: 'मुख्य सामग्री पर जाएं',
-    clinicName: 'ब्राह्मणी क्लिनिक एंड स्किन केयर',
+    clinicName: 'ब्राह्मणी स्किन एंड गायनेक केयर क्लिनिक',
     locationTag: 'कतारगाम, सूरत',
 
     whatsappMessages: {
       general:
-        'नमस्ते ब्राह्मणी क्लिनिक एंड स्किन केयर, मैं अपॉइंटमेंट के बारे में पूछताछ करना चाहता/चाहती हूँ।',
+        'नमस्ते ब्राह्मणी स्किन एंड गायनेक केयर क्लिनिक, मैं अपॉइंटमेंट के बारे में पूछताछ करना चाहता/चाहती हूँ।',
       forServiceTemplate:
-        'नमस्ते ब्राह्मणी क्लिनिक एंड स्किन केयर, मैं {service} के लिए अपॉइंटमेंट के बारे में पूछताछ करना चाहता/चाहती हूँ।',
+        'नमस्ते ब्राह्मणी स्किन एंड गायनेक केयर क्लिनिक, मैं {service} के लिए अपॉइंटमेंट के बारे में पूछताछ करना चाहता/चाहती हूँ।',
     },
 
     nav: {
@@ -871,12 +837,12 @@ export const TRANSLATIONS = {
       bookCta: 'अपॉइंटमेंट बुक करें',
       contactCta: 'संपर्क करें',
       imageAlt:
-        'ब्राह्मणी क्लिनिक एंड स्किन केयर का शांत, धूप से रोशन हल्के गुलाबी और लैवेंडर रंग का परामर्श कक्ष',
+        'ब्राह्मणी स्किन एंड गायनेक केयर क्लिनिक का शांत, धूप से रोशन हल्के गुलाबी और लैवेंडर रंग का परामर्श कक्ष',
     },
 
     welcome: {
-      heading: 'ब्राह्मणी क्लिनिक में आपका स्वागत है',
-      body: 'कतारगाम, सूरत में स्थित ब्राह्मणी क्लिनिक एंड स्किन केयर शांत और आत्मीय वातावरण में त्वचा, बालों और परिवार के स्वास्थ्य की देखभाल प्रदान करता है। प्रत्येक परामर्श में आपकी समस्या को ध्यान से सुनकर व्यक्तिगत और संवेदनशील चिकित्सा मार्गदर्शन दिया जाता है।',
+      heading: 'ब्राह्मणी स्किन एंड गायनेक केयर क्लिनिक में आपका स्वागत है',
+      body: 'कतारगाम, सूरत में स्थित ब्राह्मणी स्किन एंड गायनेक केयर क्लिनिक शांत और आत्मीय वातावरण में त्वचा, बालों और परिवार के स्वास्थ्य की देखभाल प्रदान करता है। प्रत्येक परामर्श में आपकी समस्या को ध्यान से सुनकर व्यक्तिगत और संवेदनशील चिकित्सा मार्गदर्शन दिया जाता है।',
     },
 
     specialties: {
@@ -951,7 +917,7 @@ export const TRANSLATIONS = {
       kicker: 'संपूर्ण स्वास्थ्य सेवाएं',
       heading: 'हमारी स्वास्थ्य सेवाएं',
       subtitle:
-        'त्वचा, बाल, महिला, बाल स्वास्थ्य और सामान्य चिकित्सा आवश्यकताओं के लिए व्यक्तिगत परामर्श और देखभाल।',
+        'त्वचा, बाल, महिला और सामान्य चिकित्सा आवश्यकताओं के लिए व्यक्तिगत परामर्श और देखभाल।',
       exploreMore: 'और जानें',
       items: [
         {
@@ -992,7 +958,7 @@ export const TRANSLATIONS = {
           id: 'womens-healthcare',
           icon: 'heart-handshake',
           categoryTag: 'महिला स्वास्थ्य',
-          title: 'महिला स्वास्थ्य देखभाल',
+          title: "महिला स्वास्थ्य देखभाल (Women's Healthcare)",
           description:
             'महिलाओं के लिए व्यक्तिगत स्वास्थ्य और कल्याण सहायता।',
           overview:
@@ -1009,7 +975,7 @@ export const TRANSLATIONS = {
           id: 'general-healthcare',
           icon: 'stethoscope',
           categoryTag: 'परिवार स्वास्थ्य',
-          title: 'सामान्य स्वास्थ्य देखभाल',
+          title: 'सामान्य स्वास्थ्य देखभाल (General Healthcare)',
           description:
             'सामान्य स्वास्थ्य परामर्श और आवश्यक चिकित्सा सहायता।',
           overview:
@@ -1026,7 +992,7 @@ export const TRANSLATIONS = {
           id: 'laser-hair-removal',
           icon: 'zap',
           categoryTag: 'आधुनिक सौंदर्य देखभाल',
-          title: 'लेजर हेयर रिमूवल',
+          title: 'लेजर हेयर रिमूवल (Laser Hair Removal)',
           description:
             'रोगी-केंद्रित दृष्टिकोण के साथ आधुनिक लेजर हेयर रिमूवल सेवाएं।',
           overview:
@@ -1039,23 +1005,6 @@ export const TRANSLATIONS = {
           imageAlt:
             'हल्के लैवेंडर ट्रे पर सफेद और सिल्वर लेजर हैंडपीस, सुरक्षा चश्मा और गुलाबी तौलिया',
         },
-        {
-          id: 'child-healthcare',
-          icon: 'baby',
-          categoryTag: 'बाल स्वास्थ्य',
-          title: 'बाल स्वास्थ्य देखभाल',
-          description:
-            'बच्चों के स्वास्थ्य और कुशलक्षेम के लिए संवेदनशील चिकित्सा देखभाल।',
-          overview:
-            'बच्चों को शांत और स्नेहपूर्ण माहौल में सबसे अच्छा सहयोग मिलता है। हम बच्चों और माता-पिता दोनों की सहजता का पूरा ध्यान रखते हैं।',
-          highlights: [
-            'बच्चों के अनुकूल शांत और कोमल जांच प्रक्रिया',
-            'मौसमी स्वास्थ्य, पोषण और संवेदनशील त्वचा में सहायता',
-            'माता-पिता के लिए घर पर देखभाल के स्पष्ट निर्देश',
-          ],
-          imageAlt:
-            'बाल स्वास्थ्य मेज पर हल्का गुलाबी स्टेथोस्कोप, लैवेंडर बुना हुआ खिलौना और गुलाबी कॉटन कंबल',
-        },
       ],
     },
 
@@ -1064,7 +1013,7 @@ export const TRANSLATIONS = {
       kicker: 'विस्तृत क्लिनिकल सेवाएं',
       headline: 'हमारी स्वास्थ्य सेवाएं',
       subtitle:
-        'कतारगाम, सूरत में शांत और रोगी-केंद्रित वातावरण में त्वचा देखभाल, बालों की देखभाल, महिला, सामान्य, लेजर और बाल स्वास्थ्य सेवाओं के बारे में जानें।',
+        'कतारगाम, सूरत में शांत और रोगी-केंद्रित वातावरण में त्वचा देखभाल, बालों की देखभाल, महिला, सामान्य और लेजर स्वास्थ्य सेवाओं के बारे में जानें।',
       jumpLabel: 'सेवा चुनें',
       consultationHeading: 'परामर्श में क्या शामिल है',
       bookServiceCta: 'अपॉइंटमेंट बुक करें',
@@ -1082,11 +1031,11 @@ export const TRANSLATIONS = {
       kicker: 'हमारे क्लिनिक के बारे में',
       headline: 'कतारगाम, सूरत में संवेदनशील स्वास्थ्य देखभाल',
       subtitle:
-        'ब्राह्मणी क्लिनिक एंड स्किन केयर व्यक्तिगत त्वचा देखभाल, होम्योपैथिक चिकित्सा और परिवार के स्वास्थ्य के लिए विश्वसनीय मार्गदर्शन प्रदान करता है।',
+        'ब्राह्मणी स्किन एंड गायनेक केयर क्लिनिक व्यक्तिगत त्वचा देखभाल, होम्योपैथिक चिकित्सा और परिवार के स्वास्थ्य के लिए विश्वसनीय मार्गदर्शन प्रदान करता है।',
       storyHeading: 'रोगी देखभाल के प्रति हमारा दृष्टिकोण',
       storyParagraphs: [
-        'कतारगाम, सूरत और आसपास के परिवारों की सेवा के लिए स्थापित ब्राह्मणी क्लिनिक एंड स्किन केयर बिना किसी जल्दबाज़ी के सम्मानजनक परामर्श पर केंद्रित है। हम हर रोगी के लक्षणों, दिनचर्या और सहजता को ध्यान से समझते हैं।',
-        'चाहे त्वचा की देखभाल हो, बालों की समस्या, महिला स्वास्थ्य, बाल स्वास्थ्य या सामान्य परामर्श — हमारी प्राथमिकता स्पष्ट संवाद, ईमानदार सलाह और नियमित सहयोग है।',
+        'कतारगाम, सूरत और आसपास के परिवारों की सेवा के लिए स्थापित ब्राह्मणी स्किन एंड गायनेक केयर क्लिनिक बिना किसी जल्दबाज़ी के सम्मानजनक परामर्श पर केंद्रित है। हम हर रोगी के लक्षणों, दिनचर्या और सहजता को ध्यान से समझते हैं।',
+        'चाहे त्वचा की देखभाल हो, बालों की समस्या, महिला स्वास्थ्य या सामान्य परामर्श — हमारी प्राथमिकता स्पष्ट संवाद, ईमानदार सलाह और नियमित सहयोग है।',
       ],
       doctorHeading: 'डॉ. जयश्री पी. काकड़िया',
       doctorBio:
@@ -1172,7 +1121,7 @@ export const TRANSLATIONS = {
         messagePreviewLabel: 'संदेश पूर्वावलोकन',
       },
       whatsappTemplate: {
-        greeting: 'नमस्ते ब्राह्मणी क्लिनिक एंड स्किन केयर,',
+        greeting: 'नमस्ते ब्राह्मणी स्किन एंड गायनेक केयर क्लिनिक,',
         intro: 'मैं निम्नलिखित विवरण के साथ अपॉइंटमेंट का अनुरोध करना चाहता/चाहती हूँ:',
         name: 'रोगी का नाम',
         mobile: 'मोबाइल नंबर',
@@ -1199,7 +1148,7 @@ export const TRANSLATIONS = {
       kicker: 'संपर्क करें',
       headline: 'हमसे संपर्क करें',
       subtitle:
-        'कतारगाम, सूरत स्थित ब्राह्मणी क्लिनिक एंड स्किन केयर से फोन या व्हाट्सएप पर संपर्क करें, क्लिनिक का समय देखें या मैप्स पर दिशा-निर्देश प्राप्त करें।',
+        'कतारगाम, सूरत स्थित ब्राह्मणी स्किन एंड गायनेक केयर क्लिनिक से फोन या व्हाट्सएप पर संपर्क करें, क्लिनिक का समय देखें या मैप्स पर दिशा-निर्देश प्राप्त करें।',
       directHeading: 'फोन और व्हाट्सएप',
       callLabel: 'क्लिनिक फोन',
       callAction: 'कॉल करें +91 90332 12158',
@@ -1232,7 +1181,7 @@ export const TRANSLATIONS = {
         messagePreviewLabel: 'संदेश पूर्वावलोकन',
       },
       whatsappTemplate: {
-        greeting: 'नमस्ते ब्राह्मणी क्लिनिक एंड स्किन केयर,',
+        greeting: 'नमस्ते ब्राह्मणी स्किन एंड गायनेक केयर क्लिनिक,',
         intro: 'मेरा एक सामान्य प्रश्न है:',
         name: 'नाम',
         mobile: 'मोबाइल नंबर',
